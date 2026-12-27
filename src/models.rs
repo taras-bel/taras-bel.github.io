@@ -160,7 +160,7 @@ pub fn products() -> Vec<Product> {
             glyph_url: "/brand/rosa-glyph.svg".into(),
             license: "MIT".into(),
             license_note: "Код исследовательского стека под лицензией MIT; обучающие веса и их лицензии будут объявлены отдельно при публикации.".into(),
-            repo_url: None,
+            repo_url: Some("https://github.com/taras-bel/rosa".into()),
             author_github_url: "https://github.com/taras-bel".into(),
             status_label: "Исследование · путь из nano в small".into(),
             release_note:
@@ -218,6 +218,11 @@ pub fn products() -> Vec<Product> {
                 },
             ],
             samples: vec![
+                CodeSample {
+                    title: "Сборка Rosa и запуск CLI".into(),
+                    lang: "bash".into(),
+                    code: "git clone https://github.com/taras-bel/rosa.git\ncd rosa\ncargo build --release --bin rosa\ncargo test --lib rosa\n\n# Справка по флагам инференса:\n./target/release/rosa --help\n\n# OpenAI-совместимый сервер (фича server):\ncargo run --release --features server --bin rosa -- --weights model.safetensors --serve 8080".into(),
+                },
                 CodeSample {
                     title: "Протокол агента Rosa — обычная Rust-программа".into(),
                     lang: "rust".into(),

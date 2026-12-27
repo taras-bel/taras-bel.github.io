@@ -696,5 +696,7 @@
   "VRAM почти не выделена (0.0 ГиБ): сработает честный CPU-путь — медленно, но без молчаливого мусора.": "Casi no hay VRAM asignada (0,0 GiB): se usará una ruta de CPU honesta — lenta, pero sin basura silenciosa en la salida.",
   "Вся модель (12.0 ГиБ) размещается в связке VRAM + RAM без обращений к NVMe на экспертах.": "Todo el modelo (12,0 GiB) cabe en la combinación VRAM + RAM sin recurrir al NVMe para los expertos.",
   "Резерв ОЗУ под систему — 4.0 ГиБ: под пласт экспертов остаётся 28.0 ГиБ.": "Reserva de RAM para el sistema: 4,0 GiB; quedan 28,0 GiB para la capa de expertos.",
-  "1 ГиБ (1%)": "1 GiB (1%)"
+  "1 ГиБ (1%)": "1 GiB (1%)",
+  "Rosa на GitHub ↗": "Rosa en GitHub ↗",
+  "Сборка Rosa и запуск CLI": "Compilar Rosa y ejecutar la CLI"
 }

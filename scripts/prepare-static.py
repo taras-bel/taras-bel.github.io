@@ -178,7 +178,7 @@ def make_head_tags(path: str, base_url: str) -> str:
     title, desc, og_type = ROUTE_META.get(path, ROUTE_META["/"])
     url = f"{base}/" if clean == "/" else f"{base}{clean}"
     img = f"{base}/og-banner.png"
-    repo_url = {"/onyxine": "https://github.com/taras-bel/onyxine", "/opaline": "https://github.com/taras-bel/opaline"}.get(clean)
+    repo_url = {"/onyxine": "https://github.com/taras-bel/onyxine", "/rosa": "https://github.com/taras-bel/rosa", "/opaline": "https://github.com/taras-bel/opaline"}.get(clean)
     lic_url = {"/onyxine": "https://www.gnu.org/licenses/gpl-3.0.html", "/rosa": "https://opensource.org/licenses/MIT", "/opaline": "https://opensource.org/licenses/MIT"}.get(clean)
     if clean == "/":
         schema = {

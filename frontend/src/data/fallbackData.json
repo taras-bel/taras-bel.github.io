@@ -116,7 +116,7 @@
       "glyph_url": "/brand/rosa-glyph.svg",
       "license": "MIT",
       "license_note": "Код исследовательского стека под лицензией MIT; обучающие веса и их лицензии будут объявлены отдельно при публикации.",
-      "repo_url": null,
+      "repo_url": "https://github.com/taras-bel/rosa",
       "author_github_url": "https://github.com/taras-bel",
       "status_label": "Исследование · путь из nano в small",
       "release_note": "Rosa — честный R&D-проект, а не готовая товарная весовая сборка. Сейчас закрыты базовые фазы гигиены, паритета и целостности обучения (R0–R3) и идёт полноценный инференс и интеграция с Opaline (R4). Обучен ранний nano-прототип (40,6 млн параметров); переход на small и medium — только по измеримым воротам.",
@@ -194,6 +194,11 @@
         }
       ],
       "samples": [
+        {
+          "title": "Сборка Rosa и запуск CLI",
+          "lang": "bash",
+          "code": "git clone https://github.com/taras-bel/rosa.git\ncd rosa\ncargo build --release --bin rosa\ncargo test --lib rosa\n\n# Справка по флагам инференса:\n./target/release/rosa --help\n\n# OpenAI-совместимый сервер (фича server):\ncargo run --release --features server --bin rosa -- --weights model.safetensors --serve 8080"
+        },
         {
           "title": "Протокол агента Rosa — обычная Rust-программа",
           "lang": "rust",

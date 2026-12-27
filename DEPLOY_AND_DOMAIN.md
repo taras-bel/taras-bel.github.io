@@ -24,10 +24,9 @@
 | **Render Free (Docker)** | **0 ₽** | Запустится наш `Dockerfile`, но **не рекомендуется как основной**. | Засыпает через 15 мин простоя (холодный старт до ~1 мин), лимит трафика (порядка 5 ГБ/мес на Free), JSONL-файл заявок на диске стирается при перезапуске/деплое. Источники: [Render limits](https://www.srvrlss.io/provider/render/), [free hosting comparison](https://snapdeploy.hashnode.dev/free-cloud-deployment-platforms-2026-comparison). |
 
 **Что сделано для GitHub Pages:**
-- Файл `.github/workflows/pages.yml` — собирает сайт, синхронизирует проценты роадмапа с публичными `EXECUTION_PLAN.md` на GitHub (Onyxine ветка `main`, Opaline ветка `test`), вшивает реквизиты из `config/donations.json` и деплоит в Pages через официальные Actions (`configure-pages`, `upload-pages-artifact`, `deploy-pages`).
+- Файл `.github/workflows/pages.yml` — собирает сайт, синхронизирует проценты роадмапа с публичными `EXECUTION_PLAN.md` на GitHub (Onyxine ветка `main`, Rosa ветка `main` — `https://github.com/taras-bel/rosa`, Opaline ветка `test`), вшивает реквизиты из `config/donations.json` и деплоит в Pages через официальные Actions (`configure-pages`, `upload-pages-artifact`, `deploy-pages`).
 - Предрендер страниц делает `scripts/prepare-static.py --mode postbuild` — каждая страница получает свой `<title>`, description, canonical, OG/Twitter карточки и JSON-LD ещё до запуска JS (важно для Telegram/соцсетей и поисковых роботов).
 - Переменные репозитория (`Settings → Secrets and variables → Actions → Variables`), которые подхватывает workflow без правки кода:
-  - `ROSA_PLAN_URL` — ссылка на raw `EXECUTION_PLAN.md` Rosa в публичном GitHub-репо (пока не задана — Rosa берётся из последнего снимка).
   - `VITE_WEB3FORMS_KEY` — ключ формы с `https://web3forms.com` (бесплатно: укажите email → пришлют ключ; подтвердите email). Без ключа форма на статическом хостинге честно скажет об этом и даст ссылку на GitHub, **не** имитируя сохранение.
   - `SITE_DOMAIN` — домен без протокола (например `tarasbel.com`) для файла `CNAME` на Pages.
   - `SITE_PUBLIC_URL` — полный адрес сайта с `https://` для canonical/OG/sitemap.

@@ -3,9 +3,9 @@
     "slug": "onyxine",
     "plan_available": true,
     "source": "snapshot",
-    "total_done": 8,
-    "total_open": 68,
-    "total_doing": 6,
+    "total_done": 12,
+    "total_open": 63,
+    "total_doing": 7,
     "total_blocked": 0,
     "total_cancelled": 0,
     "phases": [
@@ -74,11 +74,11 @@
         "title": "OpenAI-совместимый сервер: состояние, безопасность, шаблоны, инструменты, SSE (P0/P1)",
         "phase_status": "not started",
         "phase_status_note": "not started",
-        "done": 1,
-        "doing": 1,
+        "done": 5,
+        "doing": 2,
         "blocked": 0,
         "cancelled": 0,
-        "open": 15,
+        "open": 10,
         "total": 17
       },
       {
@@ -111,8 +111,8 @@
     "slug": "rosa",
     "plan_available": true,
     "source": "snapshot",
-    "total_done": 39,
-    "total_open": 38,
+    "total_done": 41,
+    "total_open": 52,
     "total_doing": 0,
     "total_blocked": 0,
     "total_cancelled": 4,
@@ -170,12 +170,12 @@
         "title": "Полноценный инференс, потоковая генерация и интеграция с Opaline",
         "phase_status": "not started",
         "phase_status_note": "not started",
-        "done": 9,
+        "done": 11,
         "doing": 0,
         "blocked": 0,
         "cancelled": 0,
-        "open": 1,
-        "total": 10
+        "open": 3,
+        "total": 14
       },
       {
         "id": "R5",
@@ -186,8 +186,8 @@
         "doing": 0,
         "blocked": 0,
         "cancelled": 0,
-        "open": 8,
-        "total": 8
+        "open": 15,
+        "total": 15
       },
       {
         "id": "R6",
@@ -210,8 +210,8 @@
         "doing": 0,
         "blocked": 0,
         "cancelled": 0,
-        "open": 14,
-        "total": 14
+        "open": 19,
+        "total": 19
       },
       {
         "id": "R8",
@@ -231,9 +231,9 @@
     "slug": "opaline",
     "plan_available": true,
     "source": "snapshot",
-    "total_done": 41,
+    "total_done": 42,
     "total_open": 82,
-    "total_doing": 2,
+    "total_doing": 1,
     "total_blocked": 0,
     "total_cancelled": 0,
     "phases": [
@@ -302,8 +302,8 @@
         "title": "Ментор, Duo, субагенты и ревью-панель (P1)",
         "phase_status": "not started",
         "phase_status_note": "not started",
-        "done": 1,
-        "doing": 1,
+        "done": 2,
+        "doing": 0,
         "blocked": 0,
         "cancelled": 0,
         "open": 8,

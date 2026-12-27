@@ -37,7 +37,7 @@ jobs:
         env:
           ONYXINE_PLAN_URL: https://raw.githubusercontent.com/taras-bel/onyxine/main/EXECUTION_PLAN.md
           OPALINE_PLAN_URL: https://raw.githubusercontent.com/taras-bel/opaline/test/EXECUTION_PLAN.md
-          ROSA_PLAN_URL: ${{ vars.ROSA_PLAN_URL }}
+          ROSA_PLAN_URL: https://raw.githubusercontent.com/taras-bel/rosa/main/EXECUTION_PLAN.md
         run: |
           python scripts/refresh-snapshot.py
 

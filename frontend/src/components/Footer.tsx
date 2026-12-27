@@ -34,6 +34,7 @@ export function Footer() {
               <div class="footer-links" style={{ "flex-direction": "column", gap: "8px" }}>
                 <a href="https://github.com/taras-bel" target="_blank" rel="noopener noreferrer">GitHub автора ↗</a>
                 <a href="https://github.com/taras-bel/onyxine" target="_blank" rel="noopener noreferrer">Onyxine на GitHub ↗</a>
+                <a href="https://github.com/taras-bel/rosa" target="_blank" rel="noopener noreferrer">Rosa на GitHub ↗</a>
                 <a href="https://github.com/taras-bel/opaline" target="_blank" rel="noopener noreferrer">Opaline на GitHub ↗</a>
               </div>
             </div>

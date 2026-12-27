@@ -52,6 +52,7 @@ pub fn render_index_html(template: &str, path: &str, base_url: &str) -> String {
 
     let repo_url = match cp.as_str() {
         "/onyxine" => Some("https://github.com/taras-bel/onyxine"),
+        "/rosa" => Some("https://github.com/taras-bel/rosa"),
         "/opaline" => Some("https://github.com/taras-bel/opaline"),
         _ => None,
     };
@@ -77,7 +78,7 @@ pub fn render_index_html(template: &str, path: &str, base_url: &str) -> String {
                 "name": "Стек проектов Mineral Stack",
                 "itemListElement": [
                     { "@type": "ListItem", "position": 1, "item": { "@type": "SoftwareSourceCode", "name": "Onyxine", "applicationCategory": "DeveloperApplication", "programmingLanguage": "Rust", "operatingSystem": "Windows, Linux, macOS", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "codeRepository": "https://github.com/taras-bel/onyxine", "author": { "@type": "Person", "name": "taras-bel" } } },
-                    { "@type": "ListItem", "position": 2, "item": { "@type": "SoftwareSourceCode", "name": "Rosa", "applicationCategory": "DeveloperApplication", "programmingLanguage": "Rust", "license": "https://opensource.org/licenses/MIT", "author": { "@type": "Person", "name": "taras-bel" } } },
+                    { "@type": "ListItem", "position": 2, "item": { "@type": "SoftwareSourceCode", "name": "Rosa", "applicationCategory": "DeveloperApplication", "programmingLanguage": "Rust", "operatingSystem": "Windows, Linux, macOS", "license": "https://opensource.org/licenses/MIT", "codeRepository": "https://github.com/taras-bel/rosa", "author": { "@type": "Person", "name": "taras-bel" } } },
                     { "@type": "ListItem", "position": 3, "item": { "@type": "SoftwareSourceCode", "name": "Opaline", "applicationCategory": "DeveloperApplication", "programmingLanguage": "Rust", "operatingSystem": "Windows, Linux, macOS", "license": "https://opensource.org/licenses/MIT", "codeRepository": "https://github.com/taras-bel/opaline", "author": { "@type": "Person", "name": "taras-bel" } } }
                 ]
             }
