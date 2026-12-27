@@ -33,6 +33,7 @@ export function NotifyForm(props: { initialProduct?: string; onDone?: () => void
           <input
             id="notify-email"
             type="email"
+            class="ym-disable-keys"
             required
             placeholder="you@example.com"
             value={email()}
