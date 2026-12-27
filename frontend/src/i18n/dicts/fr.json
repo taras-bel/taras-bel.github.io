@@ -695,5 +695,6 @@
   "Каждый инструмент проходит риск-классификатор и проверку путей. Опасные команды shell разбираются токенизатором — «echo» с перенаправлением > не маскируется под чтение.": "Chaque outil passe par un classificateur de risque et des contrôles de chemins. Les commandes shell dangereuses sont tokenisées — «echo» avec redirection > ne se déguise pas en lecture.",
   "VRAM почти не выделена (0.0 ГиБ): сработает честный CPU-путь — медленно, но без молчаливого мусора.": "Presque pas de VRAM allouée (0,0 Gio) : un chemin CPU honnête sera utilisé — lent, mais sans sortie corrompue silencieuse.",
   "Вся модель (12.0 ГиБ) размещается в связке VRAM + RAM без обращений к NVMe на экспертах.": "Tout le modèle (12,0 Gio) tient dans la combinaison VRAM + RAM sans recourir au NVMe pour les experts.",
-  "Резерв ОЗУ под систему — 4.0 ГиБ: под пласт экспертов остаётся 28.0 ГиБ.": "Réserve de RAM pour le système — 4,0 Gio : il reste 28,0 Gio pour la couche d'experts."
+  "Резерв ОЗУ под систему — 4.0 ГиБ: под пласт экспертов остаётся 28.0 ГиБ.": "Réserve de RAM pour le système — 4,0 Gio : il reste 28,0 Gio pour la couche d'experts.",
+  "1 ГиБ (1%)": "1 GiB (1%)"
 }
