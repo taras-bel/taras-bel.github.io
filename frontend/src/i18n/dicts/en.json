@@ -692,5 +692,8 @@
   "Реальные": "Real",
   "Идём путь 0% → 12%…": "Journey 0% → 12%…",
   "10 / 20 задач": "10 / 20 tasks",
-  "Каждый инструмент проходит риск-классификатор и проверку путей. Опасные команды shell разбираются токенизатором — «echo» с перенаправлением > не маскируется под чтение.": "Every tool goes through a risk classifier and path checks. Dangerous shell commands are tokenized — «echo» with redirection > is not disguised as reading."
+  "Каждый инструмент проходит риск-классификатор и проверку путей. Опасные команды shell разбираются токенизатором — «echo» с перенаправлением > не маскируется под чтение.": "Every tool goes through a risk classifier and path checks. Dangerous shell commands are tokenized — «echo» with redirection > is not disguised as reading.",
+  "VRAM почти не выделена (0.0 ГиБ): сработает честный CPU-путь — медленно, но без молчаливого мусора.": "Almost no VRAM allocated (0.0 GiB): an honest CPU path will be used — slow, but without silent garbage output.",
+  "Вся модель (12.0 ГиБ) размещается в связке VRAM + RAM без обращений к NVMe на экспертах.": "The whole model (12.0 GiB) fits in the VRAM + RAM pair without hitting NVMe for experts.",
+  "Резерв ОЗУ под систему — 4.0 ГиБ: под пласт экспертов остаётся 28.0 ГиБ.": "System RAM reserve — 4.0 GiB: 28.0 GiB remains for the expert slab."
 }
