@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="tileBg-opalinet" cx="35%" cy="22%" r="85%">
+      <stop offset="0%" stop-color="#0f262b"/>
+      <stop offset="60%" stop-color="#101218"/>
+      <stop offset="100%" stop-color="#07080c"/>
+    </radialGradient>
+    <radialGradient id="crownBg-opalinet" cx="50%" cy="45%" r="62%">
+      <stop offset="0%" stop-color="#0e3336"/>
+      <stop offset="100%" stop-color="#0b0c12"/>
+    </radialGradient>
+    <clipPath id="crownClip-opalinet"><polygon points="512,256 734,384 734,640 512,768 290,640 290,384"/></clipPath>
+    <linearGradient id="topSheen-opalinet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <defs><clipPath id="tileClip-opalinet"><rect x="36" y="36" width="952" height="952" rx="214"/></clipPath></defs>
+  <rect x="36" y="36" width="952" height="952" rx="214" fill="url(#tileBg-opalinet)"/>
+  <ellipse cx="512" cy="170" rx="390" ry="160" fill="url(#topSheen-opalinet)" clip-path="url(#tileClip-opalinet)"/>
+  <polygon points="512,140 834,326 834,698 512,884 190,698 190,326" fill="#0c0d13"/>
+  <polygon points="512,140 834,326 734,384 512,256" fill="#2b2e3b"/><polygon points="834,326 834,698 734,640 734,384" fill="#1a1c25"/><polygon points="834,698 512,884 512,768 734,640" fill="#222430"/><polygon points="512,884 190,698 290,640 512,768" fill="#343748"/><polygon points="190,698 190,326 290,384 290,640" fill="#484c60"/><polygon points="190,326 512,140 512,256 290,384" fill="#5f657d"/>
+  <polygon points="512,256 734,384 734,640 512,768 290,640 290,384" fill="url(#crownBg-opalinet)"/>
+  <g clip-path="url(#crownClip-opalinet)">
+    <ellipse cx="512" cy="512" rx="290" ry="290" fill="#3ee6cf" opacity="0.20"/>
+  </g>
+
+  <defs>
+    <linearGradient id="opalRing-opalinet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#62f6d7"/>
+      <stop offset="50%" stop-color="#57beff"/>
+      <stop offset="100%" stop-color="#a984ff"/>
+    </linearGradient>
+    <linearGradient id="opalEye-opalinet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6fffd"/><stop offset="100%" stop-color="#bff2ea"/>
+    </linearGradient>
+    <linearGradient id="pupil-opalinet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5ef5d8"/><stop offset="100%" stop-color="#38b6ff"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#crownClip-opalinet)">
+    <circle cx="512" cy="512" r="200" fill="none" stroke="url(#opalRing-opalinet)" stroke-width="36"/>
+    <circle cx="512" cy="512" r="218" fill="none" stroke="#081017" stroke-width="4"/>
+    <circle cx="512" cy="512" r="182" fill="none" stroke="#081017" stroke-width="4"/>
+    <g transform="rotate(-48 512 512)">
+      <polygon points="696,468 748,512 696,556" fill="#78f8e1" stroke="#0a171b" stroke-width="5" stroke-linejoin="round"/>
+    </g>
+    <path d="M 346 512 Q 512 398 678 512 Q 512 626 346 512 Z" fill="url(#opalEye-opalinet)" stroke="#0b1f24" stroke-width="6"/>
+    <polygon points="512,464 554,512 512,560 470,512" fill="#0e2d34"/>
+    <polygon points="512,478 538,512 512,546 486,512" fill="url(#pupil-opalinet)"/>
+    <circle cx="500" cy="494" r="6" fill="#eafffb" opacity="0.9"/>
+  </g>
+
+  <polygon points="512,256 734,384 734,640 512,768 290,640 290,384" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="3"/>
+  <polygon points="512,140 834,326 834,698 512,884 190,698 190,326" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+  <polygon points="512,256 734,384 734,640 512,768 290,640 290,384" fill="none" stroke="#06070b" stroke-width="2" opacity="0.65"/>
+  <rect x="37.5" y="37.5" width="949" height="949" rx="212.5" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="3"/>
+</svg>

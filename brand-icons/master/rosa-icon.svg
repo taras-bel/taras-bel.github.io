@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="tileBg-rosat" cx="35%" cy="22%" r="85%">
+      <stop offset="0%" stop-color="#2b1220"/>
+      <stop offset="60%" stop-color="#101218"/>
+      <stop offset="100%" stop-color="#07080c"/>
+    </radialGradient>
+    <radialGradient id="crownBg-rosat" cx="50%" cy="45%" r="62%">
+      <stop offset="0%" stop-color="#3a1227"/>
+      <stop offset="100%" stop-color="#0b0c12"/>
+    </radialGradient>
+    <clipPath id="crownClip-rosat"><polygon points="512,256 734,384 734,640 512,768 290,640 290,384"/></clipPath>
+    <linearGradient id="topSheen-rosat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <defs><clipPath id="tileClip-rosat"><rect x="36" y="36" width="952" height="952" rx="214"/></clipPath></defs>
+  <rect x="36" y="36" width="952" height="952" rx="214" fill="url(#tileBg-rosat)"/>
+  <ellipse cx="512" cy="170" rx="390" ry="160" fill="url(#topSheen-rosat)" clip-path="url(#tileClip-rosat)"/>
+  <polygon points="512,140 834,326 834,698 512,884 190,698 190,326" fill="#0c0d13"/>
+  <polygon points="512,140 834,326 734,384 512,256" fill="#2b2e3b"/><polygon points="834,326 834,698 734,640 734,384" fill="#1a1c25"/><polygon points="834,698 512,884 512,768 734,640" fill="#222430"/><polygon points="512,884 190,698 290,640 512,768" fill="#343748"/><polygon points="190,698 190,326 290,384 290,640" fill="#484c60"/><polygon points="190,326 512,140 512,256 290,384" fill="#5f657d"/>
+  <polygon points="512,256 734,384 734,640 512,768 290,640 290,384" fill="url(#crownBg-rosat)"/>
+  <g clip-path="url(#crownClip-rosat)">
+    <ellipse cx="512" cy="512" rx="290" ry="290" fill="#ff4f93" opacity="0.20"/>
+  </g>
+<g clip-path="url(#crownClip-rosat)">
+<polygon points="512,280 412,412 512,512" fill="#e7a8ff" stroke="#130710" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="512,280 612,412 512,512" fill="#b85dff" stroke="#130710" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="740,512 612,412 512,512" fill="#ff6b9d" stroke="#130710" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="740,512 612,612 512,512" fill="#cf2f68" stroke="#130710" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="512,744 412,612 512,512" fill="#f45b90" stroke="#130710" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="512,744 612,612 512,512" fill="#c42c63" stroke="#130710" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="284,512 412,412 512,512" fill="#ff8cb4" stroke="#130710" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="284,512 412,612 512,512" fill="#df3b76" stroke="#130710" stroke-width="5" stroke-linejoin="round"/>
+<path d="M512 292 L512 500 M728 512 L524 512 M512 732 L512 524 M296 512 L500 512" stroke="rgba(255,255,255,0.22)" stroke-width="3"/>
+<polygon points="512,472 540,484 552,512 540,540 512,552 484,540 472,512 484,484" fill="#fff0f7" stroke="#2a0d1e" stroke-width="5"/>
+<polygon points="512,488 536,512 512,536 488,512" fill="#ff4f8b"/>
+</g>
+  <polygon points="512,256 734,384 734,640 512,768 290,640 290,384" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="3"/>
+  <polygon points="512,140 834,326 834,698 512,884 190,698 190,326" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+  <polygon points="512,256 734,384 734,640 512,768 290,640 290,384" fill="none" stroke="#06070b" stroke-width="2" opacity="0.65"/>
+  <rect x="37.5" y="37.5" width="949" height="949" rx="212.5" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="3"/>
+</svg>

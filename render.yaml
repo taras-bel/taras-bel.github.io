@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: mineral-stack-site
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: STACK_SITE_ADDR
+        value: 0.0.0.0:8787
+      - key: STACK_SITE_DIST
+        value: /app/frontend/dist
+      - key: DONATIONS_CONFIG
+        value: /app/config/donations.json

@@ -1,0 +1,17 @@
+{
+  "onyxine": {
+    "title": "Onyxine",
+    "tile": "onyxine-icon.svg",
+    "glyph": "onyxine-glyph.svg"
+  },
+  "rosa": {
+    "title": "Rosa",
+    "tile": "rosa-icon.svg",
+    "glyph": "rosa-glyph.svg"
+  },
+  "opaline": {
+    "title": "Opaline",
+    "tile": "opaline-icon.svg",
+    "glyph": "opaline-glyph.svg"
+  }
+}

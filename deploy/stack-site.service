@@ -1,0 +1,20 @@
+# systemd unit for self-hosted Mineral Stack Rust server on Linux VM (e.g. Oracle Always Free ARM)
+# Copy to /etc/systemd/system/stack-site.service and adjust User / WorkingDirectory
+[Unit]
+Description=Mineral Stack promo site (Rust axum)
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/stack-site
+ExecStart=/opt/stack-site/stack-site
+Restart=always
+RestartSec=3
+Environment=STACK_SITE_ADDR=127.0.0.1:8787
+Environment=STACK_SITE_DIST=/opt/stack-site/frontend/dist
+Environment=DONATIONS_CONFIG=/opt/stack-site/config/donations.json
+Environment=SITE_PUBLIC_URL=https://example.com
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,10 @@
+# Example Caddy reverse proxy for a self-hosted Rust binary on an Oracle Always Free VM.
+# Replace {$DOMAIN} or set environment variable DOMAIN=your-domain.tld
+{$DOMAIN} {
+    encode gzip zstd
+    reverse_proxy 127.0.0.1:8787
+    header {
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "strict-origin-when-cross-origin"
+    }
+}

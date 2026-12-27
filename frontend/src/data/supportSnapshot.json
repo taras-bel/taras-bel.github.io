@@ -1,0 +1,90 @@
+{
+  "wallets": [
+    {
+      "key": "usdt_trc20",
+      "symbol": "USDT",
+      "name": "Tether USD",
+      "network": "Tron · TRC-20",
+      "warning": "Только сеть Tron (TRC-20). Не отправлять в сетях ERC-20 или BEP-20 — иначе средства будут потеряны.",
+      "color": "#26a17b",
+      "qr_payload": "",
+      "address": null,
+      "configured": false
+    },
+    {
+      "key": "btc",
+      "symbol": "BTC",
+      "name": "Bitcoin",
+      "network": "Bitcoin · on-chain",
+      "warning": "Только основная сеть Bitcoin. Не отправлять WBTC или BTC в сети BNB Smart Chain.",
+      "color": "#f7931a",
+      "qr_payload": "",
+      "address": null,
+      "configured": false
+    },
+    {
+      "key": "eth",
+      "symbol": "ETH",
+      "name": "Ethereum",
+      "network": "Ethereum · Mainnet (ERC-20)",
+      "warning": "Только Ethereum Mainnet. Не отправлять через BNB Smart Chain или другие сети.",
+      "color": "#8c9eff",
+      "qr_payload": "",
+      "address": null,
+      "configured": false
+    },
+    {
+      "key": "usdt_erc20",
+      "symbol": "USDT",
+      "name": "Tether USD (ERC-20)",
+      "network": "Ethereum · ERC-20",
+      "warning": "Только сеть Ethereum (ERC-20). Учтите комиссию сети — она заметно выше, чем в TRC-20.",
+      "color": "#26a17b",
+      "qr_payload": "",
+      "address": null,
+      "configured": false
+    },
+    {
+      "key": "sol",
+      "symbol": "SOL",
+      "name": "Solana",
+      "network": "Solana",
+      "warning": "Только нативный SOL в сети Solana.",
+      "color": "#a882ff",
+      "qr_payload": "",
+      "address": null,
+      "configured": false
+    },
+    {
+      "key": "ton",
+      "symbol": "TON",
+      "name": "Toncoin",
+      "network": "TON",
+      "warning": "Только нативный TON в сети TON (не токены-обёртки в BSC/ETH).",
+      "color": "#0098ea",
+      "qr_payload": "",
+      "address": null,
+      "configured": false
+    },
+    {
+      "key": "ltc",
+      "symbol": "LTC",
+      "name": "Litecoin",
+      "network": "Litecoin",
+      "warning": "Только основная сеть Litecoin (LTC).",
+      "color": "#6b93d6",
+      "qr_payload": "",
+      "address": null,
+      "configured": false
+    }
+  ],
+  "links": {
+    "boosty_url": null,
+    "donationalerts_url": null,
+    "card_checkout_url": null,
+    "sbp_link": null,
+    "sbp_qr_url": null
+  },
+  "any_wallet_configured": false,
+  "any_link_configured": false
+}

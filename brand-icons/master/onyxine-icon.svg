@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="tileBg-onyxinet" cx="35%" cy="22%" r="85%">
+      <stop offset="0%" stop-color="#2b1d10"/>
+      <stop offset="60%" stop-color="#101218"/>
+      <stop offset="100%" stop-color="#07080c"/>
+    </radialGradient>
+    <radialGradient id="crownBg-onyxinet" cx="50%" cy="45%" r="62%">
+      <stop offset="0%" stop-color="#341d0b"/>
+      <stop offset="100%" stop-color="#0b0c12"/>
+    </radialGradient>
+    <clipPath id="crownClip-onyxinet"><polygon points="512,256 734,384 734,640 512,768 290,640 290,384"/></clipPath>
+    <linearGradient id="topSheen-onyxinet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <defs><clipPath id="tileClip-onyxinet"><rect x="36" y="36" width="952" height="952" rx="214"/></clipPath></defs>
+  <rect x="36" y="36" width="952" height="952" rx="214" fill="url(#tileBg-onyxinet)"/>
+  <ellipse cx="512" cy="170" rx="390" ry="160" fill="url(#topSheen-onyxinet)" clip-path="url(#tileClip-onyxinet)"/>
+  <polygon points="512,140 834,326 834,698 512,884 190,698 190,326" fill="#0c0d13"/>
+  <polygon points="512,140 834,326 734,384 512,256" fill="#2b2e3b"/><polygon points="834,326 834,698 734,640 734,384" fill="#1a1c25"/><polygon points="834,698 512,884 512,768 734,640" fill="#222430"/><polygon points="512,884 190,698 290,640 512,768" fill="#343748"/><polygon points="190,698 190,326 290,384 290,640" fill="#484c60"/><polygon points="190,326 512,140 512,256 290,384" fill="#5f657d"/>
+  <polygon points="512,256 734,384 734,640 512,768 290,640 290,384" fill="url(#crownBg-onyxinet)"/>
+  <g clip-path="url(#crownClip-onyxinet)">
+    <ellipse cx="512" cy="512" rx="290" ry="290" fill="#ff9d2e" opacity="0.20"/>
+  </g>
+
+  <defs>
+    <linearGradient id="vrTier-onyxinet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe08a"/><stop offset="100%" stop-color="#ffad33"/>
+    </linearGradient>
+    <linearGradient id="ramTier-onyxinet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffa344"/><stop offset="100%" stop-color="#e26522"/>
+    </linearGradient>
+    <linearGradient id="nvTier-onyxinet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9e4d20"/><stop offset="100%" stop-color="#5c2a10"/>
+    </linearGradient>
+    <linearGradient id="coreD-onyxinet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffbe8"/><stop offset="100%" stop-color="#ffc64a"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#crownClip-onyxinet)">
+    <g transform="skewX(-10) translate(90,0)">
+      <rect x="120" y="374" width="780" height="78" fill="url(#vrTier-onyxinet)"/>
+      <rect x="120" y="374" width="780" height="7" fill="#fff7d6" opacity="0.85"/>
+      <rect x="120" y="482" width="780" height="78" fill="url(#ramTier-onyxinet)"/>
+      <rect x="120" y="482" width="780" height="6" fill="#ffd2a1" opacity="0.7"/>
+      <rect x="120" y="590" width="780" height="78" fill="url(#nvTier-onyxinet)"/>
+      <rect x="120" y="590" width="780" height="5" fill="#d97a3e" opacity="0.5"/>
+    </g>
+    <polygon points="512,352 622,510 512,668 402,510" fill="#0a0b10" opacity="0.85"/>
+    <polygon points="512,368 610,510 512,652 414,510" fill="url(#coreD-onyxinet)"/>
+    <polygon points="512,368 414,510 512,510" fill="#fffdf4" opacity="0.65"/>
+    <polygon points="512,368 610,510 512,510" fill="#ffe29a" opacity="0.45"/>
+    <polygon points="512,652 414,510 512,510" fill="#d98c18" opacity="0.4"/>
+    <polygon points="512,368 610,510 512,652 414,510" fill="none" stroke="#1a1205" stroke-width="5"/>
+  </g>
+
+  <polygon points="512,256 734,384 734,640 512,768 290,640 290,384" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="3"/>
+  <polygon points="512,140 834,326 834,698 512,884 190,698 190,326" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+  <polygon points="512,256 734,384 734,640 512,768 290,640 290,384" fill="none" stroke="#06070b" stroke-width="2" opacity="0.65"/>
+  <rect x="37.5" y="37.5" width="949" height="949" rx="212.5" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="3"/>
+</svg>
