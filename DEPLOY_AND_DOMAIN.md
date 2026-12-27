@@ -8,7 +8,7 @@
 > - `TXT` верификации Google Search Console (`google-site-verification=...`, не удалять, чтобы подтверждение не слетело);
 > - `CNAME` верификации Bing Webmaster (`...` → `verify.bing.com`, не удалять).
 >
-> В GitHub Pages привязан custom domain `opaline.run`, включён `https_enforced: true` (SSL от GitHub выпущен), переменные репозитория `SITE_DOMAIN=opaline.run` и `SITE_PUBLIC_URL=https://opaline.run` уже заданы. Google Search Console: ресурс `sc-domain:opaline.run` подтверждён, `sitemap.xml` обработан со статусом «Успешно», 5 ключевых URL отправлены в приоритетную очередь индексации. Bing Webmaster: сайт верифицирован, `sitemap.xml` отправлен.
+> В GitHub Pages привязан custom domain `opaline.run`, включён `https_enforced: true` (SSL от GitHub выпущен), переменные репозитория `SITE_DOMAIN=opaline.run` и `SITE_PUBLIC_URL=https://opaline.run` уже заданы. Google Search Console: ресурс `sc-domain:opaline.run` подтверждён, `sitemap.xml` обработан со статусом «Успешно», 5 ключевых URL отправлены в приоритетную очередь индексации. Bing Webmaster: сайт верифицирован, `sitemap.xml` отправлен. Яндекс Вебмастер: сайт подтверждён через TXT (`yandex-verification`), `sitemap.xml` добавлен в очередь обработки, 5 ключевых URL отправлены в «Переобход страниц» (статус «В очереди»). Примечание: сетевой узел `sso.ya.ru` из этой сети отдаёт `ERR_CONNECTION_RESET` — если Яндекс не грузится после входа, открывайте напрямую `https://webmaster.yandex.ru/sites/add/` в обход `sso.ya.ru`.
 
 ## 1. Решение по хостингу: бесплатно и чтобы работало
 
