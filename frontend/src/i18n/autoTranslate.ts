@@ -31,15 +31,6 @@ const SEP = "⟪i18n-sep⟫";
 const CODE_RE = /^[a-z]{2}$/;
 const FAIL_COOLDOWN_MS = 20000;
 
-const EN_SEED: Record<string, string> = {
-  "ГиБ": "GiB",
-  "МиБ": "MiB",
-  "КиБ": "KiB",
-  "Пласт": "Layer",
-  "Горячий кэш": "Hot cache",
-  "План памяти": "Memory plan",
-};
-
 export function normalizeLang(raw: string | null | undefined): string {
   const s = (raw || "").trim().toLowerCase();
   if (!s) return "";
@@ -74,6 +65,47 @@ function detectInitialLang(): string {
 export const [lang, setLangSignal] = createSignal<string>(detectInitialLang());
 export const [isTranslating, setIsTranslating] = createSignal(false);
 export const [lastError, setLastError] = createSignal(false);
+
+const DICT_LOADERS: Record<string, () => Promise<{ default: Record<string, string> }>> = {
+  en: () => import("./dicts/en.json"),
+  de: () => import("./dicts/de.json"),
+  fr: () => import("./dicts/fr.json"),
+  es: () => import("./dicts/es.json"),
+  pt: () => import("./dicts/pt.json"),
+  zh: () => import("./dicts/zh.json"),
+  uk: () => import("./dicts/uk.json"),
+};
+const bundledLoaded = new Set<string>();
+const bundledPromises = new Map<string, Promise<void>>();
+const templateMaps = new Map<string, Map<string, string>>();
+
+function ensureBundled(target: string): void {
+  if (!DICT_LOADERS[target] || bundledLoaded.has(target)) return;
+  let pr = bundledPromises.get(target);
+  if (!pr) {
+    pr = DICT_LOADERS[target]()
+      .then((mod) => {
+        const cache = getCache(target);
+        const tMap = new Map<string, string>();
+        for (const [k, v] of Object.entries(mod.default)) {
+          cache.set(k, v);
+          if (/\d/.test(k)) {
+            const norm = k.replace(/\d+(?:[.,]\d+)?/g, "#");
+            const vNorm = v.replace(/\d+(?:[.,]\d+)?/g, "#");
+            if (norm !== k && norm.length >= 10) tMap.set(norm, vNorm);
+          }
+        }
+        templateMaps.set(target, tMap);
+      })
+      .catch(() => { /* fall back to online MT if chunk fails to load */ })
+      .finally(() => {
+        bundledLoaded.add(target);
+        void scanDom();
+      });
+    bundledPromises.set(target, pr);
+  }
+}
+
 
 interface NodeState { orig: string; written: string; lang: string; }
 
@@ -119,9 +151,6 @@ function getCache(target: string): Map<string, string> {
       }
     }
   } catch { /* ignore corrupted cache */ }
-  if (target === "en") {
-    for (const [k, v] of Object.entries(EN_SEED)) if (!m.has(k)) m.set(k, v);
-  }
   memCaches.set(target, m);
   return m;
 }
@@ -361,10 +390,39 @@ function scheduleFlush(): void {
   }, 110);
 }
 
+
+function lookupTranslated(cache: Map<string, string>, tMap: Map<string, string> | undefined, core: string): string | undefined {
+  const exact = cache.get(core);
+  if (exact) return exact;
+  if (tMap && core.length >= 12 && /\d/.test(core)) {
+    const nums = core.match(/\d+(?:[.,]\d+)?/g) || [];
+    if (nums.length > 0) {
+      const norm = core.replace(/\d+(?:[.,]\d+)?/g, "#");
+      const tmpl = tMap.get(norm);
+      if (tmpl) {
+        const hashCount = tmpl.split("#").length - 1;
+        if (hashCount === nums.length) {
+          let i = 0;
+          return tmpl.replace(/#/g, () => nums[i++]);
+        }
+      }
+    }
+  }
+  if (core.includes(": ")) {
+    const idx = core.indexOf(": ");
+    const head = lookupTranslated(cache, tMap, core.slice(0, idx));
+    const tail = lookupTranslated(cache, tMap, core.slice(idx + 2));
+    if (head) return tail ? `${head}: ${tail}` : `${head}: ${core.slice(idx + 2)}`;
+  }
+  return undefined;
+}
+
 function writeTranslated(n: Text, e: NodeState, translated: string, target: string): void {
   const lead = e.orig.slice(0, e.orig.length - e.orig.trimStart().length);
   const tail = e.orig.slice(e.orig.trimEnd().length);
-  const out = `${lead}${translated.trim()}${tail}`;
+  let effLead = lead;
+  if (target === "zh" && /^[，。！？；：]/.test(translated.trim())) effLead = "";
+  const out = `${effLead}${translated.trim()}${tail}`;
   e.written = out;
   e.lang = target;
   n.nodeValue = out;
@@ -405,7 +463,10 @@ export async function scanDom(): Promise<void> {
     return;
   }
 
+  ensureBundled(target);
+  const onlineAllowed = !DICT_LOADERS[target] || bundledLoaded.has(target);
   const cache = getCache(target);
+  const tMap = templateMaps.get(target);
   const walker = document.createTreeWalker(document, NodeFilter.SHOW_TEXT, { acceptNode: acceptTextNode });
   const toWrite: Array<[Text, NodeState, string]> = [];
   const urgentToAdd: string[] = [];
@@ -427,10 +488,10 @@ export async function scanDom(): Promise<void> {
     if (e.lang === target && n.nodeValue === e.written) continue;
     const core = e.orig.trim();
     if (!core || !CYRILLIC_RE.test(core)) continue;
-    const cached = cache.get(core);
+    const cached = lookupTranslated(cache, tMap, core);
     if (cached) {
       toWrite.push([n, e, cached]);
-    } else if (!inflight.has(core) && (failedUntil.get(`${target}\u0000${core}`) ?? 0) <= Date.now()) {
+    } else if (onlineAllowed && !inflight.has(core) && (failedUntil.get(`${target}\u0000${core}`) ?? 0) <= Date.now()) {
       inflight.set(core, currentGen);
       (isUrgentElement(n.parentElement) ? urgentToAdd : normalToAdd).push(core);
     }
@@ -440,9 +501,9 @@ export async function scanDom(): Promise<void> {
   for (const s of urgentToAdd) prioritySet.add(s);
   for (const s of normalToAdd) normalSet.add(s);
 
-  for (const el of document.querySelectorAll("[placeholder], [title]")) {
+  for (const el of document.querySelectorAll("[placeholder], [title], [aria-label]")) {
     if (el.closest(SKIP_SELECTOR)) continue;
-    for (const attr of ["placeholder", "title"] as const) {
+    for (const attr of ["placeholder", "title", "aria-label"] as const) {
       const rawAttr = el.getAttribute(attr);
       if (rawAttr === null) continue;
       let m = attrStates.get(el);
@@ -453,12 +514,12 @@ export async function scanDom(): Promise<void> {
       if (ps.lang === target && rawAttr === ps.written) continue;
       const core = ps.orig.trim();
       if (!core || !CYRILLIC_RE.test(core)) continue;
-      const t = cache.get(core);
+      const t = lookupTranslated(cache, tMap, core);
       if (t) {
         ps.written = t;
         ps.lang = target;
         el.setAttribute(attr, t);
-      } else if (!inflight.has(core) && (failedUntil.get(`${target}\u0000${core}`) ?? 0) <= Date.now()) {
+      } else if (onlineAllowed && !inflight.has(core) && (failedUntil.get(`${target}\u0000${core}`) ?? 0) <= Date.now()) {
         inflight.set(core, currentGen);
         normalSet.add(core);
       }
