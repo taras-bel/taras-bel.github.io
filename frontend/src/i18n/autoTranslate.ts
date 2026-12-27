@@ -29,6 +29,16 @@ const STORAGE_KEY = "site_lang";
 const CYRILLIC_RE = /[А-Яа-яЁё]/;
 const SEP = "⟪i18n-sep⟫";
 const CODE_RE = /^[a-z]{2}$/;
+const FAIL_COOLDOWN_MS = 20000;
+
+const EN_SEED: Record<string, string> = {
+  "ГиБ": "GiB",
+  "МиБ": "MiB",
+  "КиБ": "KiB",
+  "Пласт": "Layer",
+  "Горячий кэш": "Hot cache",
+  "План памяти": "Memory plan",
+};
 
 export function normalizeLang(raw: string | null | undefined): string {
   const s = (raw || "").trim().toLowerCase();
@@ -66,14 +76,12 @@ export const [isTranslating, setIsTranslating] = createSignal(false);
 export const [lastError, setLastError] = createSignal(false);
 
 interface NodeState { orig: string; written: string; lang: string; }
-interface PlaceholderState { orig: string; written: string; lang: string; }
 
 const nodeStates = new Map<Text, NodeState>();
-const phStates = new Map<Element, PlaceholderState>();
+const attrStates = new Map<Element, Map<string, NodeState>>();
 const memCaches = new Map<string, Map<string, string>>();
 const failedUntil = new Map<string, number>();
 
-// In-flight registry: source string -> generation that claimed it. Prevents duplicate requests and cross-language races.
 const inflight = new Map<string, number>();
 const prioritySet = new Set<string>();
 const normalSet = new Set<string>();
@@ -84,10 +92,19 @@ let inFlightBatches = 0;
 let currentGen = 0;
 let flushTimer: ReturnType<typeof setTimeout> | undefined;
 let scanTimer: ReturnType<typeof setTimeout> | undefined;
+let retryTimer: ReturnType<typeof setTimeout> | undefined;
 let persistTimer: ReturnType<typeof setTimeout> | undefined;
 let observer: MutationObserver | undefined;
 let started = false;
 let googleCoolUntil = 0;
+
+function scheduleRetrySweep(): void {
+  if (retryTimer) return;
+  retryTimer = setTimeout(() => {
+    retryTimer = undefined;
+    void scanDom();
+  }, FAIL_COOLDOWN_MS + 1000);
+}
 
 function getCache(target: string): Map<string, string> {
   let m = memCaches.get(target);
@@ -98,10 +115,13 @@ function getCache(target: string): Map<string, string> {
     if (raw) {
       const obj = JSON.parse(raw) as Record<string, string>;
       for (const [k, v] of Object.entries(obj)) {
-        if (typeof v === "string" && v && k.length <= 600 && v.length <= 2000) m.set(k, v);
+        if (typeof v === "string" && v && k.length <= 5000 && v.length <= 8000) m.set(k, v);
       }
     }
   } catch { /* ignore corrupted cache */ }
+  if (target === "en") {
+    for (const [k, v] of Object.entries(EN_SEED)) if (!m.has(k)) m.set(k, v);
+  }
   memCaches.set(target, m);
   return m;
 }
@@ -109,7 +129,7 @@ function getCache(target: string): Map<string, string> {
 function persistCacheNow(target: string): void {
   try {
     const m = getCache(target);
-    while (m.size > 650) {
+    while (m.size > 900) {
       const first = m.keys().next().value as string | undefined;
       if (!first) break;
       m.delete(first);
@@ -132,14 +152,24 @@ function decodeEntities(s: string): string {
 
 async function googleTranslateJoined(parts: string[], target: string): Promise<string[] | null> {
   const joined = parts.join(`\n${SEP}\n`);
-  const u = new URL("https://translate.googleapis.com/translate_a/single");
-  u.searchParams.set("client", "gtx");
-  u.searchParams.set("sl", "ru");
-  u.searchParams.set("tl", target);
-  u.searchParams.set("dt", "t");
-  u.searchParams.set("q", joined);
-  const res = await fetch(u.toString(), { signal: AbortSignal.timeout(10000), credentials: "omit" });
-  if (!res.ok) throw new Error(`google http ${res.status}`);
+  const body = new URLSearchParams();
+  body.set("client", "gtx");
+  body.set("sl", "ru");
+  body.set("tl", target);
+  body.set("dt", "t");
+  body.set("q", joined);
+  const res = await fetch("https://translate.googleapis.com/translate_a/single", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+    body: body.toString(),
+    signal: AbortSignal.timeout(12000),
+    credentials: "omit",
+  });
+  if (!res.ok) {
+    const err = new Error(`google http ${res.status}`) as Error & { status?: number };
+    err.status = res.status;
+    throw err;
+  }
   const data = await res.json();
   const segs = data?.[0];
   if (!Array.isArray(segs)) return null;
@@ -215,35 +245,18 @@ async function runBatch(batch: string[], target: string): Promise<(string | null
     try {
       const out = await googleTranslateJoined(batch, target);
       if (out) return out;
-      // Separator count mismatch — try smaller groups of 2 via Google before falling back to MyMemory.
-      if (batch.length > 1) {
-        const subResults: (string | null)[] = [];
-        for (let i = 0; i < batch.length; i += 2) {
-          const pair = batch.slice(i, i + 2);
-          let got: string[] | null = null;
-          try { got = await googleTranslateJoined(pair, target); } catch { got = null; }
-          if (got) subResults.push(...got);
-          else for (const p of pair) subResults.push(await translateOneItem(p, target));
-        }
-        return subResults;
-      }
-      try {
-        const one = await myMemorySingle(batch[0], target);
-        if (one) return [one];
-      } catch { /* ignore */ }
-      return [null];
-    } catch {
-      googleCoolUntil = Date.now() + 30000;
+    } catch (e) {
+      const status = (e as { status?: number } | null)?.status;
+      if (status === 429 || status === 503) googleCoolUntil = Date.now() + 15000;
     }
   }
 
-  // MyMemory fallback with bounded concurrency 3
   const results: (string | null)[] = new Array(batch.length).fill(null);
   let cursor = 0;
   const workers = Array.from({ length: Math.min(3, batch.length) }, async () => {
     while (cursor < batch.length) {
       const i = cursor++;
-      try { results[i] = await myMemorySingle(batch[i], target); } catch { results[i] = null; }
+      try { results[i] = await translateOneItem(batch[i], target); } catch { results[i] = null; }
     }
   });
   await Promise.all(workers);
@@ -255,12 +268,12 @@ function makeBatches(strings: string[]): string[][] {
   let cur: string[] = [];
   let chars = 0;
   for (const s of strings) {
-    if (s.length > 850) {
+    if (s.length > 2000) {
       if (cur.length) { batches.push(cur); cur = []; chars = 0; }
       batches.push([s]);
       continue;
     }
-    if (cur.length && (cur.length >= 7 || chars + s.length > 850)) {
+    if (cur.length && (cur.length >= 14 || chars + s.length > 2000)) {
       batches.push(cur);
       cur = [];
       chars = 0;
@@ -293,20 +306,24 @@ async function workerLoop(): Promise<void> {
         if (myGen === currentGen) {
           const cache = getCache(target);
           let anySaved = false;
+          let anyFailed = false;
           for (let i = 0; i < batch.length; i++) {
             const t = results[i];
             if (t && typeof t === "string") {
               cache.set(batch[i], t);
               anySaved = true;
             } else {
-              failedUntil.set(`${target}\u0000${batch[i]}`, Date.now() + 40000);
+              failedUntil.set(`${target}\u0000${batch[i]}`, Date.now() + FAIL_COOLDOWN_MS);
+              anyFailed = true;
             }
           }
           if (anySaved) schedulePersist(target);
+          if (anyFailed) scheduleRetrySweep();
           await scanDom();
         }
       } catch {
         setLastError(true);
+        scheduleRetrySweep();
       } finally {
         for (const s of batch) {
           if (inflight.get(s) === myGen) inflight.delete(s);
@@ -334,7 +351,11 @@ function scheduleFlush(): void {
     }
     prioritySet.clear();
     normalSet.clear();
-    if (!ordered.length) return;
+    if (!ordered.length) {
+      // Strings dropped from batch (now failed/cached) must never stay stuck in inflight.
+      for (const s of [...prioritySet, ...normalSet]) inflight.delete(s);
+      return;
+    }
     batchQueue.push(...makeBatches(ordered));
     spawnWorkers();
   }, 110);
@@ -349,7 +370,7 @@ function writeTranslated(n: Text, e: NodeState, translated: string, target: stri
   n.nodeValue = out;
 }
 
-const SKIP_SELECTOR = "script,style,noscript,pre,code,textarea,.wallet-address,.donate-card-num,[data-no-translate]";
+const SKIP_SELECTOR = "script,style,noscript,pre,textarea,.wallet-address,.donate-card-num,[data-no-translate]";
 
 function acceptTextNode(node: Node): number {
   const parent = (node as Text).parentElement;
@@ -366,6 +387,8 @@ function isUrgentElement(el: Element | null): boolean {
   return r.bottom > 0 && r.top < window.innerHeight;
 }
 
+
+
 export async function scanDom(): Promise<void> {
   const target = lang();
   if (target === "ru") {
@@ -373,9 +396,11 @@ export async function scanDom(): Promise<void> {
       if (!n.isConnected) { nodeStates.delete(n); continue; }
       if (n.nodeValue !== e.orig) n.nodeValue = e.orig;
     }
-    for (const [el, ps] of phStates) {
-      if (!el.isConnected) { phStates.delete(el); continue; }
-      if (el.getAttribute("placeholder") !== ps.orig) el.setAttribute("placeholder", ps.orig);
+    for (const [el, m] of attrStates) {
+      if (!el.isConnected) { attrStates.delete(el); continue; }
+      for (const [attr, ps] of m) {
+        if (el.getAttribute(attr) !== ps.orig) el.setAttribute(attr, ps.orig);
+      }
     }
     return;
   }
@@ -415,36 +440,41 @@ export async function scanDom(): Promise<void> {
   for (const s of urgentToAdd) prioritySet.add(s);
   for (const s of normalToAdd) normalSet.add(s);
 
-  for (const el of document.querySelectorAll("[placeholder]")) {
-    const cur = el.getAttribute("placeholder") || "";
-    let ps = phStates.get(el);
-    if (!ps) { ps = { orig: cur, written: cur, lang: "" }; phStates.set(el, ps); }
-    else if (cur !== ps.written) { ps.orig = cur; ps.written = cur; ps.lang = ""; }
-    if (ps.lang === target && cur === ps.written) continue;
-    const core = ps.orig.trim();
-    if (!core || !CYRILLIC_RE.test(core)) continue;
-    const t = cache.get(core);
-    if (t) {
-      ps.written = t;
-      ps.lang = target;
-      el.setAttribute("placeholder", t);
-    } else if (!inflight.has(core) && (failedUntil.get(`${target}\u0000${core}`) ?? 0) <= Date.now()) {
-      inflight.set(core, currentGen);
-      normalSet.add(core);
+  for (const el of document.querySelectorAll("[placeholder], [title]")) {
+    if (el.closest(SKIP_SELECTOR)) continue;
+    for (const attr of ["placeholder", "title"] as const) {
+      const rawAttr = el.getAttribute(attr);
+      if (rawAttr === null) continue;
+      let m = attrStates.get(el);
+      if (!m) { m = new Map(); attrStates.set(el, m); }
+      let ps = m.get(attr);
+      if (!ps) { ps = { orig: rawAttr, written: rawAttr, lang: "" }; m.set(attr, ps); }
+      else if (rawAttr !== ps.written) { ps.orig = rawAttr; ps.written = rawAttr; ps.lang = ""; }
+      if (ps.lang === target && rawAttr === ps.written) continue;
+      const core = ps.orig.trim();
+      if (!core || !CYRILLIC_RE.test(core)) continue;
+      const t = cache.get(core);
+      if (t) {
+        ps.written = t;
+        ps.lang = target;
+        el.setAttribute(attr, t);
+      } else if (!inflight.has(core) && (failedUntil.get(`${target}\u0000${core}`) ?? 0) <= Date.now()) {
+        inflight.set(core, currentGen);
+        normalSet.add(core);
+      }
     }
   }
 
-  if (urgentToAdd.length || normalToAdd.length) scheduleFlush();
+  if (urgentToAdd.length || normalToAdd.length || prioritySet.size || normalSet.size) scheduleFlush();
+  if (failedUntil.size > 0) scheduleRetrySweep();
 
-  if (nodeStates.size > 4000 || phStates.size > 2000) {
-    for (const [n] of nodeStates) if (!n.isConnected) nodeStates.delete(n);
-    for (const [el] of phStates) if (!el.isConnected) phStates.delete(el);
-  }
+  for (const [n] of nodeStates) if (!n.isConnected) nodeStates.delete(n);
+  for (const [el] of attrStates) if (!el.isConnected) attrStates.delete(el);
 }
 
 function scheduleScan(): void {
   if (scanTimer) clearTimeout(scanTimer);
-  scanTimer = setTimeout(() => { void scanDom(); }, 130);
+  scanTimer = setTimeout(() => { void scanDom(); }, 70);
 }
 
 export function setLanguage(nextRaw: string): void {
@@ -470,6 +500,7 @@ export function startAutoTranslator(): () => void {
   observer = new MutationObserver(() => scheduleScan());
   observer.observe(document, { childList: true, subtree: true, characterData: true });
 
+  const interval = setInterval(() => { void scanDom(); }, 25000);
   const onVisibility = () => {
     if (document.visibilityState === "hidden") {
       if (persistTimer) { clearTimeout(persistTimer); persistTimer = undefined; }
@@ -481,6 +512,8 @@ export function startAutoTranslator(): () => void {
   return () => {
     observer?.disconnect();
     observer = undefined;
+    clearInterval(interval);
+    if (retryTimer) { clearTimeout(retryTimer); retryTimer = undefined; }
     document.removeEventListener("visibilitychange", onVisibility);
     started = false;
   };

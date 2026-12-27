@@ -1,4 +1,4 @@
-import { createEffect, createSignal, For, onCleanup, onMount, Show } from "solid-js";
+import { createEffect, createSignal, For, on, onCleanup, onMount, Show } from "solid-js";
 import { api } from "../../api";
 import type { PlanOutput } from "../../types";
 import { CopyBlock } from "../CopyBlock";
@@ -47,13 +47,10 @@ export function OnyxinePlanLab() {
 
   onMount(() => { void runFetch(); });
 
-  createEffect(() => {
-    // Subscribe to all five inputs for debounced live server calculation.
-    vram(); ram(); model(); dense(); reserve();
-    if (!plan()) return;
+  createEffect(on([vram, ram, model, dense, reserve], () => {
     clearTimeout(timer);
     timer = setTimeout(() => { void runFetch(); }, 110);
-  });
+  }, { defer: true }));
 
   onCleanup(() => {
     clearTimeout(timer);
