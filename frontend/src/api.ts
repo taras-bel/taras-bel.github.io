@@ -12,6 +12,34 @@ const fallbackSpec = (fallbackJson as { rosaSpec: RosaSpec }).rosaSpec as RosaSp
 const fallbackComponents = (fallbackJson as { rosaComponents: ComponentDetail[] }).rosaComponents as ComponentDetail[];
 const fallbackRoadmap = roadmapSnapshot as ProjectRoadmap[];
 
+const GOOGLE_FORM_RESPONSE_URL = "https://docs.google.com/forms/d/e/1FAIpQLSelsFKwMuP7jgTRyBUWOhBoXfveJ7JLTXQk8gW0H3zWMci7Fg/formResponse";
+
+async function submitGoogleNotify(email: string, product: string, os: string) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+  try {
+    const body = new URLSearchParams();
+    body.set("entry.518808865", email);
+    body.set("entry.394070086", product);
+    body.set("entry.1600332618", os);
+    await fetch(GOOGLE_FORM_RESPONSE_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+      body: body.toString(),
+      signal: controller.signal,
+    });
+    return {
+      ok: true,
+      already_registered: false,
+      position: 0,
+      message: "Заявка отправлена — сообщим на почту, когда сборка будет готова.",
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
   let res: Response;
   try {
@@ -147,39 +175,28 @@ export const api = {
     }
   },
   notify: async (payload: { email: string; product: string; os?: string }) => {
+    const email = payload.email.trim().toLowerCase();
+    if (email.length < 5 || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      throw new Error("Укажите корректный email, например you@example.com");
+    }
+    const product = ["all", "onyxine", "opaline", "rosa"].includes(payload.product) ? payload.product : "all";
+    const os = payload.os === "Windows" || payload.os === "Linux" || payload.os === "macOS" ? payload.os : "Любая";
+
     try {
-      return await request<{ ok: boolean; already_registered: boolean; position: number; message: string }>("/api/notify", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-    } catch (e) {
-      if (e instanceof BackendUnavailableError) {
-        const key = ((import.meta.env.VITE_WEB3FORMS_KEY as string | undefined) ?? "").trim();
-        if (key) {
-          const r = await fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({
-              access_key: key,
-              subject: `Mineral Stack — уведомление о релизе (${payload.product})`,
-              email: payload.email,
-              product: payload.product,
-              os: payload.os ?? "",
-              botcheck: false,
-            }),
-          });
-          const j = await r.json().catch(() => null);
-          if (r.ok && j?.success) {
-            return { ok: true, already_registered: false, position: 0, message: "Заявка отправлена — сообщим на почту, когда сборка будет готова." };
-          }
+      return await submitGoogleNotify(email, product, os);
+    } catch {
+      try {
+        return await request<{ ok: boolean; already_registered: boolean; position: number; message: string }>("/api/notify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, product, os: os === "Любая" ? undefined : os }),
+        });
+      } catch (backendErr) {
+        if (backendErr instanceof BackendUnavailableError || backendErr instanceof TypeError || backendErr instanceof DOMException) {
           throw new Error("Не удалось отправить заявку через форму — попробуйте позже или напишите в GitHub.");
         }
-        const err = new Error("Онлайн-приём заявок на этом хостинге пока не подключён. Актуальный статус разработки и релизов всегда виден на страницах GitHub.");
-        (err as Error & { offlineNotify?: boolean }).offlineNotify = true;
-        throw err;
+        throw backendErr;
       }
-      throw e;
     }
   },
 };

@@ -46,8 +46,6 @@ jobs:
 
       - name: Build SolidJS frontend
         working-directory: frontend
-        env:
-          VITE_WEB3FORMS_KEY: ${{ vars.VITE_WEB3FORMS_KEY }}
         run: |
           npm ci --no-audit --no-fund
           npm run build

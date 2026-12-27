@@ -18,7 +18,7 @@
 
 | Вариант | Цена | Подходит ли под наш сайт | Честные ограничения |
 |---|---|---|---|
-| **GitHub Pages + GitHub Actions (выбранный вариант)** | **0 ₽**, карта не нужна | **Да — лучший бесплатный вариант.** HTTPS, собственный домен, CDN, ничего не засыпает. Actions сам перечитывает планы с GitHub каждые 6 часов. | Статика (нет серверного JSONL для заявок — подключается бесплатный Web3Forms). Роадмап обновляется на Actions (каждые 6 ч или по кнопке). Нужен публичный репо. |
+| **GitHub Pages + GitHub Actions (выбранный вариант)** | **0 ₽**, карта не нужна | **Да — лучший бесплатный вариант.** HTTPS, собственный домен, CDN, ничего не засыпает. Actions сам перечитывает планы с GitHub каждые 6 часов. | Статика (нет серверного JSONL для заявок — заявки идут через бесплатную Google Форму (уже подключена, см. раздел 4)). Роадмап обновляется на Actions (каждые 6 ч или по кнопке). Нужен публичный репо. |
 | **Cloudflare Pages** | **0 ₽**, карта не нужна | Тоже отлично для статики + бесплатный DNS. | Те же ограничения статики; деплой через Direct Upload или GitHub-интеграцию. |
 | **Oracle Cloud Always Free (ARM VM)** | **0 ₽** (нужна карта для верификации при регистрации) | Можно запустить наш Rust-бинарь 24/7 без сна (бинарю хватит <50 МБ RAM). В 2026 лимит ARM снижен с 4/24 до **2 OCPU / 12 ГБ RAM** — нам этого всё равно с запасом. | Регистрация часто упирается в отсутствие свободных ARM-инстансов в выбранном регионе и проверку карты. Нужен systemd + Caddy (готовые файлы в `deploy/`). Источник: [сравнение free VPS 2026](https://snapdeploy.dev/blog/free-cloud-deployment-platforms-2026-comparison). |
 | **Render Free (Docker)** | **0 ₽** | Запустится наш `Dockerfile`, но **не рекомендуется как основной**. | Засыпает через 15 мин простоя (холодный старт до ~1 мин), лимит трафика (порядка 5 ГБ/мес на Free), JSONL-файл заявок на диске стирается при перезапуске/деплое. Источники: [Render limits](https://www.srvrlss.io/provider/render/), [free hosting comparison](https://snapdeploy.hashnode.dev/free-cloud-deployment-platforms-2026-comparison). |
@@ -27,7 +27,6 @@
 - Файл `.github/workflows/pages.yml` — собирает сайт, синхронизирует проценты роадмапа с публичными `EXECUTION_PLAN.md` на GitHub (Onyxine ветка `main`, Rosa ветка `main` — `https://github.com/taras-bel/rosa`, Opaline ветка `test`), вшивает реквизиты из `config/donations.json` и деплоит в Pages через официальные Actions (`configure-pages`, `upload-pages-artifact`, `deploy-pages`).
 - Предрендер страниц делает `scripts/prepare-static.py --mode postbuild` — каждая страница получает свой `<title>`, description, canonical, OG/Twitter карточки и JSON-LD ещё до запуска JS (важно для Telegram/соцсетей и поисковых роботов).
 - Переменные репозитория (`Settings → Secrets and variables → Actions → Variables`), которые подхватывает workflow без правки кода:
-  - `VITE_WEB3FORMS_KEY` — ключ формы с `https://web3forms.com` (бесплатно: укажите email → пришлют ключ; подтвердите email). Без ключа форма на статическом хостинге честно скажет об этом и даст ссылку на GitHub, **не** имитируя сохранение.
   - `SITE_DOMAIN` — домен без протокола (например `tarasbel.com`) для файла `CNAME` на Pages.
   - `SITE_PUBLIC_URL` — полный адрес сайта с `https://` для canonical/OG/sitemap.
 
@@ -98,16 +97,15 @@
 
 **Небольшая практическая заметка:** поступления (даже добровольные переводы) могут иметь налоговые последствия в вашей юрисдикции — для регулярных приёмов удобен статус самозанятого, у которого низкая ставка и чеки формируются автоматически в «Мой налог».
 
-## 4. Бесплатный приём заявок на уведомление для GitHub Pages
+## 4. Бесплатный приём заявок на уведомление для GitHub Pages — уже подключён
 
-1. Зайдите на `https://web3forms.com`, введите свой email и нажмите Get Access Key — придёт письмо с ключом (бесплатный тариф покрывает сотни заявок в месяц).
-2. Подтвердите email по ссылке из письма от Web3Forms.
-3. Установите ключ в репозиторий сайта:
-   ```powershell
-   gh variable set VITE_WEB3FORMS_KEY --repo taras-bel/taras-bel.github.io --body "ВАШ_КЛЮЧ"
-   gh workflow run pages.yml --repo taras-bel/taras-bel.github.io
-   ```
-Заявки будут приходить вам на почту. Локально на Rust-бэкенде сайт продолжает писать их в `data/notifications.jsonl` напрямую без внешних сервисов.
+Форма «Уведомить о релизе» работает на статическом GitHub Pages **без ключей и без сторонних платных лимитов** — через опубликованную **Google Форму** в аккаунте `dkdkulul@gmail.com`:
+
+- Публичный эндпоинт `formResponse`: `https://docs.google.com/forms/d/e/1FAIpQLSelsFKwMuP7jgTRyBUWOhBoXfveJ7JLTXQk8gW0H3zWMci7Fg/formResponse` (поля `entry.518808865` = Email, `entry.394070086` = Product (`all`/`onyxine`/`opaline`/`rosa`), `entry.1600332618` = OS (`Любая`/`Windows`/`Linux`/`macOS`)).
+- `api.ts` отправляет туда POST через `fetch(..., { mode: "no-cors" })` — ответ за ~0.6 с, таймаут 15 с. На бесплатном тарифе нет лимита 250 заявок/мес (в отличие от Web3Forms) и нет reCAPTCHA.
+- При каждой заявке на `dkdkulul@gmail.com` приходит письмо «Вашу форму ... заполнили» от Google Форм, все строки хранятся в ответах формы и автоматически синхронизируются в привязанную Google Таблицу `Mineral Stack — Release notifications (Ответы)` (https://docs.google.com/spreadsheets/d/1P07gQ4Ym6HsLZnBh1tyHIysHPV-DPLrm0_FOL63nPfk/edit) — оттуда список email удобно скачать в CSV при релизе.
+- Дополнительно: скрытый honeypot-инпут от простых ботов, валидация email на клиенте, защита от повторной отправки одной пары `(email, product)` из того же браузера в течение 30 дней, уникальные `id` у полей формы (`createUniqueId`, т.к. форма есть и на главной, и в модалке). Если Google недоступен, срабатывает резервный вызов локального Rust `/api/notify` (когда сайт запущен с Rust-бэкендом) или честное сообщение об ошибке со ссылкой на GitHub.
+- При релизе удобно просматривать список в таблице выше; публичная форма для заполнения вручную: `https://docs.google.com/forms/d/e/1FAIpQLSelsFKwMuP7jgTRyBUWOhBoXfveJ7JLTXQk8gW0H3zWMci7Fg/viewform`.
 
 ## 5. Если захотите позже поднять Rust-сервер на своём VPS (Oracle Free / другой)
 

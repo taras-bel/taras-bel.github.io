@@ -698,5 +698,7 @@
   "Резерв ОЗУ под систему — 4.0 ГиБ: под пласт экспертов остаётся 28.0 ГиБ.": "Réserve de RAM pour le système — 4,0 Gio : il reste 28,0 Gio pour la couche d'experts.",
   "1 ГиБ (1%)": "1 GiB (1%)",
   "Rosa на GitHub ↗": "Rosa sur GitHub ↗",
-  "Сборка Rosa и запуск CLI": "Compiler Rosa et lancer la CLI"
+  "Сборка Rosa и запуск CLI": "Compiler Rosa et lancer la CLI",
+  "Укажите корректный email, например you@example.com": "Indiquez une adresse e-mail valide, ex. you@example.com",
+  "Вы уже в списке ожидания для этого продукта — повторно записывать не нужно.": "Vous êtes déjà sur la liste d'attente pour ce produit — pas besoin de vous réinscrire."
 }
