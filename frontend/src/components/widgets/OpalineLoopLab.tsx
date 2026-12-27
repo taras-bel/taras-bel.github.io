@@ -150,7 +150,7 @@ export function OpalineLoopLab() {
       </Show>
 
       <Show when={tab() === "mentor"}>
-        <div class="sliders-grid" style={{ "grid-template-columns": "repeat(3, 1fr)" }}>
+        <div class="mentor-grid">
           <div class="slider-box">
             <div class="mono small" style={{ color: "#5ef2d6" }}>1 · ИСПОЛНИТЕЛЬ</div>
             <h4 style={{ margin: "8px 0" }}>Пишет точный brief</h4>

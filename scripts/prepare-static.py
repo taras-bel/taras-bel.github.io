@@ -57,7 +57,7 @@ def is_valid_wallet(key: str, a: str) -> bool:
         if low.startswith("bc1"):
             return 39 <= len(a) <= 62 and a.isalnum()
         return a[0] in "13" and 26 <= len(a) <= 35 and is_b58(a)
-    if key in ("eth", "usdt_erc20"):
+    if key in ("eth", "usdt_erc20", "bsc"):
         return len(a) == 42 and a.startswith("0x") and all(ch in "0123456789abcdefABCDEF" for ch in a[2:])
     if key == "usdt_trc20":
         return a.startswith("T") and len(a) == 34 and is_b58(a)
@@ -91,26 +91,66 @@ def valid_qr(s: str):
     return None
 
 
+def is_valid_card(s: str) -> bool:
+    d = (s or "").strip()
+    if not (13 <= len(d) <= 19) or not d.isascii() or not d.isdigit():
+        return False
+    if len(set(d)) == 1:
+        return False
+    total = 0
+    for i, ch in enumerate(reversed(d)):
+        v = int(ch)
+        if i % 2 == 1:
+            v *= 2
+            if v >= 10:
+                v -= 9
+        total += v
+    return total % 10 == 0
+
+
+def format_card(d: str) -> str:
+    return " ".join(d[i:i + 4] for i in range(0, len(d), 4))
+
+
+def mask_card(d: str) -> str:
+    return f"{d[:4]} •••• •••• {d[-4:]}"
+
+
 def build_support_snapshot():
     cfg_path = ROOT / "config" / "donations.json"
     cfg = json.loads(cfg_path.read_text(encoding="utf-8")) if cfg_path.exists() else {}
     specs = [
-        ("usdt_trc20", "USDT", "Tether USD", "Tron · TRC-20", "Только сеть Tron (TRC-20). Не отправлять в сетях ERC-20 или BEP-20 — иначе средства будут потеряны.", "#26a17b", ""),
-        ("btc", "BTC", "Bitcoin", "Bitcoin · on-chain", "Только основная сеть Bitcoin. Не отправлять WBTC или BTC в сети BNB Smart Chain.", "#f7931a", "bitcoin:"),
-        ("eth", "ETH", "Ethereum", "Ethereum · Mainnet (ERC-20)", "Только Ethereum Mainnet. Не отправлять через BNB Smart Chain или другие сети.", "#8c9eff", ""),
-        ("usdt_erc20", "USDT", "Tether USD (ERC-20)", "Ethereum · ERC-20", "Только сеть Ethereum (ERC-20). Учтите комиссию сети — она заметно выше, чем в TRC-20.", "#26a17b", ""),
-        ("sol", "SOL", "Solana", "Solana", "Только нативный SOL в сети Solana.", "#a882ff", ""),
-        ("ton", "TON", "Toncoin", "TON", "Только нативный TON в сети TON (не токены-обёртки в BSC/ETH).", "#0098ea", ""),
-        ("ltc", "LTC", "Litecoin", "Litecoin", "Только основная сеть Litecoin (LTC).", "#6b93d6", ""),
+        ("btc", "BTC", "Bitcoin", "Bitcoin · on-chain", "Только основная сеть Bitcoin (SegWit / on-chain). Не отправлять WBTC или BTC в сети BNB Smart Chain.", "#f7931a", "bitcoin:", "/support/qr-btc.png"),
+        ("usdt_trc20", "TRX", "Сеть TRON (TRX и токены TRC-20)", "TRON · TRC-20", "Только сеть TRON (TRC-20): принимаются TRX и токены сети TRON, включая USDT TRC-20. Не отправлять в сетях Ethereum (ERC-20) или BNB Chain (BEP-20).", "#eb0029", "", "/support/qr-tron.png"),
+        ("eth", "ETH", "Ethereum", "Ethereum · Mainnet (ERC-20)", "Только сеть Ethereum Mainnet (ERC-20): ETH и токены ERC-20. Для перевода в сети BNB Smart Chain используйте вкладку BSC.", "#8c9eff", "", "/support/qr-eth.png"),
+        ("bsc", "BSC", "BNB Smart Chain (BEP-20)", "BNB Smart Chain · BEP-20", "Только сеть BNB Smart Chain (BEP-20): BNB и токены BEP-20. Не отправлять через Ethereum Mainnet (ERC-20) — средства будут потеряны.", "#f0b90b", "", "/support/qr-bsc.png"),
+        ("sol", "SOL", "Solana", "Solana · SPL", "Только сеть Solana: SOL и токены в сети Solana.", "#a882ff", "", "/support/qr-sol.png"),
+        ("usdt_erc20", "USDT", "Tether USD (ERC-20)", "Ethereum · ERC-20", "Только сеть Ethereum (ERC-20). Учтите комиссию сети — она заметно выше, чем в TRC-20.", "#26a17b", "", ""),
+        ("ton", "TON", "Toncoin", "TON", "Только нативный TON в сети TON (не токены-обёртки в BSC/ETH).", "#0098ea", "", ""),
+        ("ltc", "LTC", "Litecoin", "Litecoin", "Только основная сеть Litecoin (LTC).", "#6b93d6", "", ""),
     ]
     wallets = []
-    for key, sym, name, net, warn, color, scheme in specs:
+    for key, sym, name, net, warn, color, scheme, qr_path in specs:
         raw = (cfg.get(key) or "").strip()
         ok = is_valid_wallet(key, raw)
         addr = raw if ok else None
         wallets.append({
             "key": key, "symbol": sym, "name": name, "network": net, "warning": warn, "color": color,
-            "qr_payload": (scheme + raw) if ok else "", "address": addr, "configured": ok,
+            "qr_payload": (scheme + raw) if ok else "", "qr_image": (qr_path if ok and qr_path else None),
+            "address": addr, "configured": ok,
+        })
+    card_specs = [
+        ("card_rub", "Перевод в рублях (RUB)", "Банковская карта для переводов в российских рублях", "RUB"),
+        ("card_byn", "Перевод в BYN, USD или EUR", "Карта для переводов в белорусских рублях, долларах США и евро", "BYN · USD · EUR"),
+    ]
+    cards = []
+    for key, title, sub, tag in card_specs:
+        raw = (cfg.get(key) or "").strip()
+        ok = is_valid_card(raw)
+        cards.append({
+            "key": key, "title": title, "subtitle": sub, "tag": tag,
+            "masked": mask_card(raw) if ok else "", "formatted": format_card(raw) if ok else "",
+            "number": raw if ok else None, "configured": ok,
         })
     links = {
         "boosty_url": valid_https(cfg.get("boosty_url", "")),
@@ -121,8 +161,10 @@ def build_support_snapshot():
     }
     out = {
         "wallets": wallets,
+        "cards": cards,
         "links": links,
         "any_wallet_configured": any(w["configured"] for w in wallets),
+        "any_card_configured": any(c["configured"] for c in cards),
         "any_link_configured": any(v is not None for v in links.values()),
     }
     out_path = ROOT / "frontend" / "src" / "data" / "supportSnapshot.json"

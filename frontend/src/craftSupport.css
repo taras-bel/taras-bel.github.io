@@ -332,6 +332,64 @@
   border-radius: 14px;
 }
 
+.donate-cards {
+  display: grid;
+  gap: 12px;
+}
+
+.donate-card {
+  background: linear-gradient(145deg, rgba(94, 242, 214, 0.05), rgba(255, 255, 255, 0.025));
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.donate-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.donate-card-top strong { display: block; font-size: 1rem; margin-bottom: 3px; }
+
+.donate-card-tag {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  color: var(--accent);
+  border: 1px solid rgba(94, 242, 214, 0.3);
+  background: rgba(94, 242, 214, 0.07);
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+
+.donate-card-num {
+  margin: 14px 0 12px;
+  padding: 10px 8px;
+  background: #06080d;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  font-size: clamp(0.74rem, 3.5vw, 1rem);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-align: center;
+  user-select: all;
+  overflow: hidden;
+}
+
+.donate-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.donate-safe-note {
+  margin-top: 14px;
+  line-height: 1.5;
+}
+
+.wallet-qr img { border-radius: 8px; }
+
 @media (max-width: 980px) {
   .support-shell { grid-template-columns: 1fr; padding: 26px 20px; }
 }

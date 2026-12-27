@@ -154,7 +154,19 @@ export interface WalletOut {
   warning: string;
   color: string;
   qr_payload: string;
+  qr_image: string | null;
   address: string | null;
+  configured: boolean;
+}
+
+export interface CardOut {
+  key: string;
+  title: string;
+  subtitle: string;
+  tag: string;
+  masked: string;
+  formatted: string;
+  number: string | null;
   configured: boolean;
 }
 
@@ -168,7 +180,9 @@ export interface PaymentLinksOut {
 
 export interface SupportOut {
   wallets: WalletOut[];
+  cards: CardOut[];
   links: PaymentLinksOut;
   any_wallet_configured: boolean;
+  any_card_configured: boolean;
   any_link_configured: boolean;
 }

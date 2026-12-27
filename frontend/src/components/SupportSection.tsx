@@ -9,6 +9,8 @@ export function SupportSection() {
   const [selectedKey, setSelectedKey] = createSignal<string>("");
   const [qrUrl, setQrUrl] = createSignal<string>("");
   const [copied, setCopied] = createSignal(false);
+  const [revealedCard, setRevealedCard] = createSignal("");
+  const [copiedCard, setCopiedCard] = createSignal("");
 
   const support = (): SupportOut | undefined => data();
   const wallets = (): WalletOut[] => (support()?.wallets ?? []).filter((w) => w.configured && !!w.address);
@@ -16,17 +18,23 @@ export function SupportSection() {
     const list = wallets();
     return list.find((w) => w.key === selectedKey()) ?? list[0];
   };
+  const cards = () => (support()?.cards ?? []).filter((c) => c.configured && !!c.number);
   const links = () => support()?.links;
   const anyLinks = () => {
     const l = links();
     return !!(l && (l.boosty_url || l.donationalerts_url || l.card_checkout_url || l.sbp_link || l.sbp_qr_url));
   };
+  const anyFiat = () => cards().length > 0 || anyLinks();
 
   createEffect(() => {
     const w = activeWallet();
     setCopied(false);
     if (!w || tab() !== "crypto") {
       setQrUrl("");
+      return;
+    }
+    if (w.qr_image) {
+      setQrUrl(w.qr_image);
       return;
     }
     let cancelled = false;
@@ -42,19 +50,30 @@ export function SupportSection() {
     return () => { cancelled = true; };
   });
 
-  const copyAddr = async (addr: string) => {
+  const copyText = async (text: string) => {
     try {
-      await navigator.clipboard.writeText(addr);
+      await navigator.clipboard.writeText(text);
     } catch {
       const ta = document.createElement("textarea");
-      ta.value = addr;
+      ta.value = text;
       document.body.appendChild(ta);
       ta.select();
       document.execCommand("copy");
       ta.remove();
     }
+  };
+
+  const copyAddr = async (addr: string) => {
+    await copyText(addr);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  const copyCardNumber = async (c: { key: string; number: string | null }) => {
+    if (!c.number) return;
+    await copyText(c.number);
+    setCopiedCard(c.key);
+    setTimeout(() => setCopiedCard((prev) => (prev === c.key ? "" : prev)), 2000);
   };
 
   const shortCheck = (addr: string) => `${addr.slice(0, 6)}…${addr.slice(-6)}`;
@@ -100,12 +119,12 @@ export function SupportSection() {
           </div>
 
           <div class="support-box">
-            <div class="seg-tabs mb-24" role="tablist" aria-label="Способ поддержки">
+            <div class="seg-tabs support-tabs mb-24" role="tablist" aria-label="Способ поддержки">
               <button type="button" role="tab" aria-selected={tab() === "crypto"} class={`seg-tab ${tab() === "crypto" ? "active" : ""}`} onClick={() => setTab("crypto")}>
                 Криптовалюта
               </button>
               <button type="button" role="tab" aria-selected={tab() === "fiat"} class={`seg-tab ${tab() === "fiat" ? "active" : ""}`} onClick={() => setTab("fiat")}>
-                Карта, СБП и сервисы
+                Банковская карта и сервисы
               </button>
             </div>
 
@@ -131,7 +150,7 @@ export function SupportSection() {
                       >
                         <span class="wallet-dot" style={{ background: w.color }} />
                         <span>{w.symbol}</span>
-                        <span class="wallet-net">{w.key === "usdt_trc20" ? "TRC-20" : w.key === "usdt_erc20" ? "ERC-20" : ""}</span>
+                        <span class="wallet-net">{w.key === "usdt_trc20" ? "TRC-20" : w.key === "usdt_erc20" ? "ERC-20" : w.key === "bsc" ? "BEP-20" : ""}</span>
                       </button>
                     )}
                   </For>
@@ -149,9 +168,9 @@ export function SupportSection() {
                       </div>
 
                       <div class="wallet-main">
-                        <Show when={qrUrl()}>
+                        <Show when={w().qr_image || qrUrl()}>
                           <div class="wallet-qr">
-                            <img src={qrUrl()} alt={`QR-код адреса ${w().name}`} width="148" height="148" />
+                            <img src={w().qr_image || qrUrl()} alt={`QR-код адреса ${w().name}`} width="148" height="148" />
                           </div>
                         </Show>
                         <div class="wallet-addr-col">
@@ -173,38 +192,76 @@ export function SupportSection() {
 
             <Show when={tab() === "fiat"}>
               <Show
-                when={anyLinks()}
+                when={anyFiat()}
                 fallback={
                   <div class="support-placeholder">
-                    <div class="support-placeholder-mark mono">MIR · SBP · ₽</div>
-                    <strong>Карта и СБП подключаются</strong>
-                    <p>Здесь будут размещены ссылки на проверенные страницы оплаты — через защищённые формы сервиса, без ввода номеров карт на этом сайте.</p>
+                    <div class="support-placeholder-mark mono">CARD · RUB · BYN</div>
+                    <strong>Реквизиты карты готовятся к публикации</strong>
+                    <p>Номера карт получателя появятся здесь после проверки и добавления в конфигурацию сайта.</p>
                   </div>
                 }
               >
-                <div class="fiat-links">
-                  <Show when={links()?.boosty_url}>
-                    {(u) => <a href={u()} target="_blank" rel="noopener noreferrer" class="fiat-link"><div><strong>Boosty</strong><span>Донат и подписка на разработку российской картой</span></div><span class="fiat-arrow">↗</span></a>}
-                  </Show>
-                  <Show when={links()?.donationalerts_url}>
-                    {(u) => <a href={u()} target="_blank" rel="noopener noreferrer" class="fiat-link"><div><strong>DonationAlerts</strong><span>Перевод на карту, СБП или криптовалютой</span></div><span class="fiat-arrow">↗</span></a>}
-                  </Show>
-                  <Show when={links()?.card_checkout_url}>
-                    {(u) => <a href={u()} target="_blank" rel="noopener noreferrer" class="fiat-link"><div><strong>Оплата банковской картой</strong><span>Через защищённую страницу платёжного сервиса</span></div><span class="fiat-arrow">↗</span></a>}
-                  </Show>
-                  <Show when={links()?.sbp_link}>
-                    {(u) => <a href={u()} target="_blank" rel="noopener noreferrer" class="fiat-link"><div><strong>Через СБП</strong><span>Быстрый перевод по системе быстрых платежей</span></div><span class="fiat-arrow">↗</span></a>}
-                  </Show>
-                </div>
-                <Show when={links()?.sbp_qr_url}>
-                  {(u) => (
-                    <div class="fiat-qr-box">
-                      <img src={u()} alt="QR-код для оплаты через СБП" />
-                      <span class="small muted">Наведите камеру телефона или банковское приложение</span>
-                    </div>
-                  )}
+                <Show when={cards().length > 0}>
+                  <div class="donate-cards">
+                    <For each={cards()}>
+                      {(c) => (
+                        <div class="donate-card" data-testid={`donate-card-${c.key}`}>
+                          <div class="donate-card-top">
+                            <div>
+                              <strong>{c.title}</strong>
+                              <div class="small muted">{c.subtitle}</div>
+                            </div>
+                            <span class="donate-card-tag mono">{c.tag}</span>
+                          </div>
+                          <div class="donate-card-num mono" data-testid={`card-number-${c.key}`}>
+                            {revealedCard() === c.key ? c.formatted : c.masked}
+                          </div>
+                          <div class="donate-card-actions">
+                            <button
+                              type="button"
+                              class="btn btn-sm"
+                              onClick={() => setRevealedCard((prev) => (prev === c.key ? "" : c.key))}
+                            >
+                              {revealedCard() === c.key ? "Скрыть номер" : "Показать номер"}
+                            </button>
+                            <button type="button" class="btn btn-sm btn-primary" onClick={() => copyCardNumber(c)}>
+                              {copiedCard() === c.key ? "Номер скопирован ✓" : "Скопировать номер"}
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </For>
+                  </div>
                 </Show>
-                <p class="small muted" style={{ "margin-top": "14px" }}>Сайт не запрашивает и не хранит данные банковских карт — переход ведёт только на внешнюю защищённую страницу.</p>
+
+                <Show when={anyLinks()}>
+                  <div class="fiat-links" style={{ "margin-top": "12px" }}>
+                    <Show when={links()?.boosty_url}>
+                      {(u) => <a href={u()} target="_blank" rel="noopener noreferrer" class="fiat-link"><div><strong>Boosty</strong><span>Донат и подписка на разработку российской картой</span></div><span class="fiat-arrow">↗</span></a>}
+                    </Show>
+                    <Show when={links()?.donationalerts_url}>
+                      {(u) => <a href={u()} target="_blank" rel="noopener noreferrer" class="fiat-link"><div><strong>DonationAlerts</strong><span>Перевод на карту, СБП или криптовалютой</span></div><span class="fiat-arrow">↗</span></a>}
+                    </Show>
+                    <Show when={links()?.card_checkout_url}>
+                      {(u) => <a href={u()} target="_blank" rel="noopener noreferrer" class="fiat-link"><div><strong>Оплата банковской картой</strong><span>Через защищённую страницу платёжного сервиса</span></div><span class="fiat-arrow">↗</span></a>}
+                    </Show>
+                    <Show when={links()?.sbp_link}>
+                      {(u) => <a href={u()} target="_blank" rel="noopener noreferrer" class="fiat-link"><div><strong>Через СБП</strong><span>Быстрый перевод по системе быстрых платежей</span></div><span class="fiat-arrow">↗</span></a>}
+                    </Show>
+                  </div>
+                  <Show when={links()?.sbp_qr_url}>
+                    {(u) => (
+                      <div class="fiat-qr-box">
+                        <img src={u()} alt="QR-код для оплаты через СБП" />
+                        <span class="small muted">Наведите камеру телефона или банковское приложение</span>
+                      </div>
+                    )}
+                  </Show>
+                </Show>
+
+                <p class="small muted donate-safe-note">
+                  Перевод по номеру карты делайте только в официальном приложении вашего банка, выбрав опцию «Перевод по номеру карты» и проверив имя получателя. Сайт не запрашивает данные вашей карты — никогда не вводите номер, срок действия или CVC своей карты на сторонних сайтах.
+                </p>
               </Show>
             </Show>
           </div>

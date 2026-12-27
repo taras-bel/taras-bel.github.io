@@ -101,7 +101,7 @@ export function RoadmapPage() {
 
       <section class="section" style={{ "padding-top": "0" }}>
         <div class="container">
-          <div class="card" style={{ padding: "32px", display: "grid", "grid-template-columns": "repeat(auto-fit, minmax(320px, 1fr))", gap: "28px" }}>
+          <div class="card" style={{ padding: "clamp(18px, 4vw, 32px)", display: "grid", "grid-template-columns": "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: "28px" }}>
             <div>
               <div class="section-kicker">Релизный канал</div>
               <h3 style={{ margin: "0 0 10px", "font-size": "1.6rem" }}>Когда откроются загрузки</h3>

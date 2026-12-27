@@ -185,6 +185,7 @@ export function RosaArchLab() {
                   <span class="small"><span style={{ color: "#ff6b9d" }}>━━</span> Гибрид 18 KDA + 6 MLA</span>
                   <span class="chip chip-accent">~{k().end_ratio_pct}% от полного кэша на выбранном окне</span>
                 </div>
+                <div class="chart-scroll" style={{ "overflow-x": "auto", "max-width": "100%" }}>
                 <svg viewBox="0 0 760 270" style={{ width: "100%", height: "auto", display: "block" }} role="img" aria-label="График роста кэша внимания">
                   <defs>
                     <linearGradient id="rosaArea" x1="0" y1="0" x2="0" y2="1">
@@ -209,6 +210,7 @@ export function RosaArchLab() {
                   <path d={p().full} fill="none" stroke="#8b98b3" stroke-width="3" />
                   <path d={p().hybrid} fill="none" stroke="#ff6b9d" stroke-width="3.5" />
                 </svg>
+                </div>
                 <button type="button" class="copy-btn mt-24" onClick={() => setShowAssumptions(!showAssumptions())}>
                   {showAssumptions() ? "Скрыть допущения модели" : "Как считается эта кривая (честные допущения)"}
                 </button>

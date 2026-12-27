@@ -1,37 +1,64 @@
 {
   "wallets": [
     {
-      "key": "usdt_trc20",
-      "symbol": "USDT",
-      "name": "Tether USD",
-      "network": "Tron · TRC-20",
-      "warning": "Только сеть Tron (TRC-20). Не отправлять в сетях ERC-20 или BEP-20 — иначе средства будут потеряны.",
-      "color": "#26a17b",
-      "qr_payload": "",
-      "address": null,
-      "configured": false
-    },
-    {
       "key": "btc",
       "symbol": "BTC",
       "name": "Bitcoin",
       "network": "Bitcoin · on-chain",
-      "warning": "Только основная сеть Bitcoin. Не отправлять WBTC или BTC в сети BNB Smart Chain.",
+      "warning": "Только основная сеть Bitcoin (SegWit / on-chain). Не отправлять WBTC или BTC в сети BNB Smart Chain.",
       "color": "#f7931a",
-      "qr_payload": "",
-      "address": null,
-      "configured": false
+      "qr_payload": "bitcoin:bc1qpx8zwr3r208shcwdw9n79hnr4lx0nhgzm0cvth",
+      "qr_image": "/support/qr-btc.png",
+      "address": "bc1qpx8zwr3r208shcwdw9n79hnr4lx0nhgzm0cvth",
+      "configured": true
+    },
+    {
+      "key": "usdt_trc20",
+      "symbol": "TRX",
+      "name": "Сеть TRON (TRX и токены TRC-20)",
+      "network": "TRON · TRC-20",
+      "warning": "Только сеть TRON (TRC-20): принимаются TRX и токены сети TRON, включая USDT TRC-20. Не отправлять в сетях Ethereum (ERC-20) или BNB Chain (BEP-20).",
+      "color": "#eb0029",
+      "qr_payload": "TTxS3yULYBfWAdhygd5TMiuoJZPH7quk2i",
+      "qr_image": "/support/qr-tron.png",
+      "address": "TTxS3yULYBfWAdhygd5TMiuoJZPH7quk2i",
+      "configured": true
     },
     {
       "key": "eth",
       "symbol": "ETH",
       "name": "Ethereum",
       "network": "Ethereum · Mainnet (ERC-20)",
-      "warning": "Только Ethereum Mainnet. Не отправлять через BNB Smart Chain или другие сети.",
+      "warning": "Только сеть Ethereum Mainnet (ERC-20): ETH и токены ERC-20. Для перевода в сети BNB Smart Chain используйте вкладку BSC.",
       "color": "#8c9eff",
-      "qr_payload": "",
-      "address": null,
-      "configured": false
+      "qr_payload": "0x96be20277b2DA2Ad0BE8788b9409B11A95a9f5BB",
+      "qr_image": "/support/qr-eth.png",
+      "address": "0x96be20277b2DA2Ad0BE8788b9409B11A95a9f5BB",
+      "configured": true
+    },
+    {
+      "key": "bsc",
+      "symbol": "BSC",
+      "name": "BNB Smart Chain (BEP-20)",
+      "network": "BNB Smart Chain · BEP-20",
+      "warning": "Только сеть BNB Smart Chain (BEP-20): BNB и токены BEP-20. Не отправлять через Ethereum Mainnet (ERC-20) — средства будут потеряны.",
+      "color": "#f0b90b",
+      "qr_payload": "0x96be20277b2DA2Ad0BE8788b9409B11A95a9f5BB",
+      "qr_image": "/support/qr-bsc.png",
+      "address": "0x96be20277b2DA2Ad0BE8788b9409B11A95a9f5BB",
+      "configured": true
+    },
+    {
+      "key": "sol",
+      "symbol": "SOL",
+      "name": "Solana",
+      "network": "Solana · SPL",
+      "warning": "Только сеть Solana: SOL и токены в сети Solana.",
+      "color": "#a882ff",
+      "qr_payload": "9ARE8cgAWzZrF1SW9FLyKbUxYNSLt97HAGbsnPgxRfjA",
+      "qr_image": "/support/qr-sol.png",
+      "address": "9ARE8cgAWzZrF1SW9FLyKbUxYNSLt97HAGbsnPgxRfjA",
+      "configured": true
     },
     {
       "key": "usdt_erc20",
@@ -41,17 +68,7 @@
       "warning": "Только сеть Ethereum (ERC-20). Учтите комиссию сети — она заметно выше, чем в TRC-20.",
       "color": "#26a17b",
       "qr_payload": "",
-      "address": null,
-      "configured": false
-    },
-    {
-      "key": "sol",
-      "symbol": "SOL",
-      "name": "Solana",
-      "network": "Solana",
-      "warning": "Только нативный SOL в сети Solana.",
-      "color": "#a882ff",
-      "qr_payload": "",
+      "qr_image": null,
       "address": null,
       "configured": false
     },
@@ -63,6 +80,7 @@
       "warning": "Только нативный TON в сети TON (не токены-обёртки в BSC/ETH).",
       "color": "#0098ea",
       "qr_payload": "",
+      "qr_image": null,
       "address": null,
       "configured": false
     },
@@ -74,8 +92,31 @@
       "warning": "Только основная сеть Litecoin (LTC).",
       "color": "#6b93d6",
       "qr_payload": "",
+      "qr_image": null,
       "address": null,
       "configured": false
+    }
+  ],
+  "cards": [
+    {
+      "key": "card_rub",
+      "title": "Перевод в рублях (RUB)",
+      "subtitle": "Банковская карта для переводов в российских рублях",
+      "tag": "RUB",
+      "masked": "4916 •••• •••• 4278",
+      "formatted": "4916 9897 2054 4278",
+      "number": "4916989720544278",
+      "configured": true
+    },
+    {
+      "key": "card_byn",
+      "title": "Перевод в BYN, USD или EUR",
+      "subtitle": "Карта для переводов в белорусских рублях, долларах США и евро",
+      "tag": "BYN · USD · EUR",
+      "masked": "4916 •••• •••• 9373",
+      "formatted": "4916 9896 7123 9373",
+      "number": "4916989671239373",
+      "configured": true
     }
   ],
   "links": {
@@ -85,6 +126,7 @@
     "sbp_link": null,
     "sbp_qr_url": null
   },
-  "any_wallet_configured": false,
+  "any_wallet_configured": true,
+  "any_card_configured": true,
   "any_link_configured": false
 }

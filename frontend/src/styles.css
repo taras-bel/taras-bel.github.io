@@ -35,7 +35,7 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body::before {
@@ -1886,6 +1886,56 @@ input[type="range"]::-moz-range-thumb {
   .brand { font-size: 0.96rem; gap: 9px; }
   .brand-gems img { width: 30px; height: 30px; }
   .eyebrow { font-size: 0.68rem; letter-spacing: 0.06em; }
+}
+
+
+/* Mobile layout hardening */
+html { overflow-x: clip; }
+.mentor-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.mentor-grid > *, .spec-grid > *, .spotlight > *, .sliders-grid > *, .form-row > * { min-width: 0; }
+.spec-table { table-layout: fixed; max-width: 100%; }
+.spec-table td { overflow-wrap: anywhere; word-break: break-word; }
+
+@media (max-width: 900px) {
+  .mentor-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .layer-grid { grid-template-columns: repeat(8, 1fr); gap: 6px; }
+  .spec-table td { padding: 11px 12px; font-size: 0.85rem; }
+  .spec-table td:first-child { width: 40%; }
+  .code-head { flex-wrap: wrap; padding: 10px 12px; }
+  .code-title { min-width: 0; overflow-wrap: anywhere; }
+  .formula-box { overflow-wrap: anywhere; white-space: pre-wrap; }
+  .seg-tabs { max-width: 100%; }
+  .seg-tab { min-height: 40px; }
+  .btn { min-height: 42px; }
+  .support-tabs { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .support-tabs .seg-tab { padding: 9px 10px; font-size: 0.84rem; text-align: center; line-height: 1.25; width: 100%; }
+  .support-tabs .seg-tab + .seg-tab { margin-left: 0; }
+}
+
+@media (max-width: 560px) {
+  .btn { white-space: normal; text-align: center; max-width: 100%; }
+  .big-gem-wrap { width: 200px; height: 200px; }
+  .big-gem-wrap img { width: 168px; height: 168px; border-radius: 38px; }
+  .layer-grid { grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .layer-cell { font-size: 0.75rem; border-radius: 8px; }
+  .modal-backdrop { padding: 12px; }
+  .modal { padding: 22px 18px; border-radius: 18px; max-height: calc(100dvh - 24px); overflow-y: auto; }
+  .modal h3 { padding-right: 40px; font-size: 1.2rem; }
+  .code-pre { font-size: 0.8rem; padding: 13px 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .code-title .mono { white-space: nowrap; flex-shrink: 0; }
+  .support-shell { padding: 20px 14px; }
+  .support-box { padding: 14px; }
+  .support-box .wallet-card { padding: 14px; }
+  .donate-card-num { font-size: clamp(0.72rem, 3.4vw, 0.95rem); }
+  .chart-scroll svg { min-width: 500px; }
+  .wallet-main { gap: 14px; }
+  .donate-card { padding: 14px; }
+  .donate-card-num { font-size: 0.92rem; padding: 10px; letter-spacing: 0.03em; }
+  .donate-card-top { flex-direction: column; gap: 8px; }
+  .nav-links.open { padding: 12px 18px 18px; max-height: calc(100dvh - 80px); overflow-y: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {

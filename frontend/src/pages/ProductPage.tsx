@@ -66,7 +66,7 @@ export function ProductPage(props: { slug: string }) {
                       <span class="chip">{p().former_name}</span>
                     </Show>
                   </div>
-                  <h1 style={{ "font-size": "clamp(2.2rem, 4.4vw, 3.65rem)" }}>{p().hero_title}</h1>
+                  <h1 style={{ "font-size": "clamp(1.9rem, 8vw, 3.65rem)" }}>{p().hero_title}</h1>
                   <p class="hero-lead" style={{ "max-width": "620px" }}>{p().hero_lead}</p>
 
                   <div class="hero-actions">
@@ -98,8 +98,8 @@ export function ProductPage(props: { slug: string }) {
                       <For each={p().specs.slice(0, 4)}>
                         {(s) => (
                           <tr>
-                            <td style={{ padding: "10px 12px", "font-size": "0.8rem" }}>{s.label}</td>
-                            <td style={{ padding: "10px 12px", "font-size": "0.8rem" }}>{s.value}</td>
+                            <td style={{ padding: "10px 12px", "font-size": "clamp(0.74rem, 3vw, 0.8rem)" }}>{s.label}</td>
+                            <td style={{ padding: "10px 12px", "font-size": "clamp(0.74rem, 3vw, 0.8rem)" }}>{s.value}</td>
                           </tr>
                         )}
                       </For>
@@ -177,7 +177,7 @@ export function ProductPage(props: { slug: string }) {
 
           <section class="section">
             <div class="container">
-              <div style={{ display: "grid", "grid-template-columns": "repeat(auto-fit, minmax(380px, 1fr))", gap: "28px", "align-items": "start" }}>
+              <div class="spec-grid" style={{ display: "grid", "grid-template-columns": "repeat(auto-fit, minmax(min(100%, 340px), 1fr))", gap: "28px", "align-items": "start" }}>
                 <div>
                   <h3 class="mb-24" style={{ "font-size": "1.45rem" }}>Технический паспорт</h3>
                   <table class="spec-table">
@@ -223,7 +223,7 @@ export function ProductPage(props: { slug: string }) {
 
           <section class="section" style={{ "padding-top": "12px" }}>
             <div class="container">
-              <div class="spotlight" style={{ "grid-template-columns": "1fr 1fr", margin: "0" }}>
+              <div class="spotlight" style={{ margin: "0" }}>
                 <div>
                   <h3 style={{ "font-size": "1.85rem" }}>Не пропустить релиз {p().name}</h3>
                   <p class="lead">Пока прямые загрузки закрыты, вы можете следить за кодом или оставить почту — пришлём уведомление о первой стабильной поставке.</p>

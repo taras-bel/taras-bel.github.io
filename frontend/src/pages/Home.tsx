@@ -197,7 +197,7 @@ export function Home() {
                 </Show>
               </div>
 
-              <div class="mt-24" style={{ display: "grid", "grid-template-columns": "repeat(auto-fit, minmax(290px, 1fr))", gap: "16px" }}>
+              <div class="mt-24" style={{ display: "grid", "grid-template-columns": "repeat(auto-fit, minmax(min(100%, 290px), 1fr))", gap: "16px" }}>
                 <div class="card" style={{ padding: "18px 20px" }}>
                   <strong style={{ color: "#5ef2d6", "font-size": "0.92rem" }}>Уже заложено сегодня</strong>
                   <p class="small muted" style={{ margin: "6px 0 0" }}>
@@ -341,10 +341,10 @@ export function Home() {
 
       <section class="section" id="notify" style={{ "padding-top": "24px" }}>
         <div class="container">
-          <div class="spotlight" style={{ margin: "0", "grid-template-columns": "1fr 1.1fr", "--accent": "#5ef2d6" }}>
+          <div class="spotlight" style={{ margin: "0", "--accent": "#5ef2d6" }}>
             <div>
               <div class="spotlight-badge">Ранний доступ и релизы</div>
-              <h3 style={{ "font-size": "2rem" }}>Сборки появятся здесь — узнайте первыми</h3>
+              <h3 style={{ "font-size": "clamp(1.55rem, 6vw, 2rem)" }}>Сборки появятся здесь — узнайте первыми</h3>
               <p class="lead" style={{ "font-size": "0.98rem" }}>
                 Мы не вешаем ссылки на сырые ночные пакеты. Как только Onyxine пройдёт стабилизацию v0.2.1/v0.3.0, Opaline закроет ворота ядра, а у Rosa появятся проверенные веса и инференс — мы сообщим тем, кто оставил почту.
               </p>
