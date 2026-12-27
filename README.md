@@ -3,6 +3,7 @@
 **Живой публичный сайт (собственный домен, бесплатный хостинг на GitHub Pages, принудительный HTTPS):** https://opaline.run (старый адрес https://taras-bel.github.io отдаёт 301-редирект на него)
 - Репозиторий и исходники: https://github.com/taras-bel/taras-bel.github.io
 - GitHub Actions автоматически пересобирает сайт при пуше в `main` и каждые 6 часов обновляет проценты дорожной карты из публичных `EXECUTION_PLAN.md` (Onyxine `main`, Rosa `main` — https://github.com/taras-bel/rosa, Opaline `test`).
+- Обновить публичный снимок Rosa на GitHub из локального рабочего репозитория `D:\rust_projects\llm` можно безопасно через `python scripts/sync-rosa-github.py` (полный снимок отслеживаемых файлов без старых блобов чекпоинтов в истории) или с флагом `--plan-only` (только `EXECUTION_PLAN.md`); активное рабочее дерево `llm` и его ветка не трогаются.
 - Локальный production-сервер на Rust (читает файлы прямо с вашего ПК) также работает на `http://127.0.0.1:8787` (`start-site.cmd`).
 
 Продуктовый (рекламный) сайт семейства проектов:
