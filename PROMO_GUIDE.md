@@ -29,11 +29,11 @@
 
 1. **Google Search Console** (`https://search.google.com/search-console`):
    - Добавить ресурс типа «Домен» (например `ДОМЕН`) → скопировать TXT-запись → добавить в DNS у регистратора/Cloudflare.
-   - После проверки в разделе **Sitemaps** отправить `https://ДОМЕН/sitemap.xml`.
+   - После проверки в разделе **Sitemaps** отправить `https://opaline.run/sitemap.xml`.
    - В «Проверка URL» проверить главную и нажать «Запросить индексирование».
-2. **Яндекс Вебмастер** (`https://webmaster.yandex.com`) — важен для русскоязычной аудитории:
+2. **Яндекс Вебмастер** (`https://webmaster.yandex.ru`) — важен для русскоязычной аудитории:
    - «Добавить сайт» → подтвердить через DNS TXT.
-   - **Индексирование → Файлы Sitemap** → добавить `https://ДОМЕН/sitemap.xml`.
+   - **Индексирование → Файлы Sitemap** → добавить `https://opaline.run/sitemap.xml`.
    - **Индексирование → Переобход страниц** → вставить главную, `/onyxine`, `/opaline`, `/rosa`, `/roadmap`.
 3. **Bing Webmaster Tools** (`https://www.bing.com/webmasters`) — умеет импортировать сайт прямо из аккаунта Google Search Console в один клик (не надо повторять верификацию). Для мгновенного обновления индекса можно добавить поддержку IndexNow (ключ в файл в корне сайта — по запросу сделаю за минуту).
 4. **AI-поиск:** в `robots.txt` уже явно разрешены GPTBot, OAI-SearchBot, ClaudeBot и PerplexityBot — ваши страницы описаний и роадмапа смогут попадать в ответы этих систем. Для лучшего цитирования держите на страницах конкретные факты (формулы, параметры, сравнения бюджетов VRAM/RAM) — они у нас уже есть.
@@ -66,7 +66,7 @@
 > - OpenAI-compatible `/v1/chat/completions` + SSE streaming, native desktop chat GUI (`onyxine-gui`) and CLI. CUDA 13 runtime bundled; Turing (sm_75)+ for custom kernels; honest CPU fallback (and `preflight` checks GPU kernels instead of silently running an empty module).
 > - Currently in release stabilization (work on DFlash speculative decoding, QSA prefill speed and verified HF downloads with SHA256 is tracked openly in our EXECUTION_PLAN.md — I also made a public roadmap site that reads live task completion from it).
 >
-> I'd genuinely value feedback on the expert-tiering approach and testing on non-5090 cards. Link: https://ДОМЕН/onyxine (or https://github.com/taras-bel/onyxine).
+> I'd genuinely value feedback on the expert-tiering approach and testing on non-5090 cards. Link: https://opaline.run/onyxine (or https://github.com/taras-bel/onyxine).
 
 ### Черновик для Habr (RU) — разборный заголовок и вступление
 > **Заголовок:** Как запустить 33-гигабайтный MoE на видеокарте с 12–16 ГБ: трёхъярусная память экспертов на Rust
@@ -80,7 +80,7 @@
 > – Onyxine: MoE inference where 33 GiB of experts stream across VRAM → RAM → NVMe
 > – Rosa: KDA+MLA+Engram hybrid model that writes agents as compiled Rust code
 > – Opaline: native cpui GUI agent workbench with git-worktree fleet & self-verification
-> Built in the open — the site reads live task progress from our EXECUTION_PLAN.md files: https://ДОМЕН
+> Built in the open — the site reads live task progress from our EXECUTION_PLAN.md files: https://opaline.run
 
 ## 6. Настройка аналитики (по желанию, без потери приватности)
 

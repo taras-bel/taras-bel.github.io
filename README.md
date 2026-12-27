@@ -1,6 +1,6 @@
 # Mineral Stack — сайт Onyxine, Rosa и Opaline
 
-**Живой публичный сайт (GitHub Pages, бесплатный, HTTPS):** https://taras-bel.github.io
+**Живой публичный сайт (собственный домен, бесплатный хостинг на GitHub Pages, принудительный HTTPS):** https://opaline.run (старый адрес https://taras-bel.github.io отдаёт 301-редирект на него)
 - Репозиторий и исходники: https://github.com/taras-bel/taras-bel.github.io
 - GitHub Actions автоматически пересобирает сайт при пуше в `main` и каждые 6 часов обновляет проценты дорожной карты из публичных `EXECUTION_PLAN.md` (Onyxine `main`, Opaline `test`; для Rosa — задайте переменную `ROSA_PLAN_URL` в Settings → Variables).
 - Локальный production-сервер на Rust (читает файлы прямо с вашего ПК) также работает на `http://127.0.0.1:8787` (`start-site.cmd`).

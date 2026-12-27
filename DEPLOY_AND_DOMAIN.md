@@ -2,6 +2,14 @@
 
 Дата проверки фактов и RDAP: **27 декабря 2026**.
 
+> **Активная конфигурация (27.12.2026):** куплен домен **`opaline.run`** через **Vercel Domains** ($6.99 первый год, продление $25/год, автопродление включено). DNS-зона хостится на Vercel (`ns1.vercel-dns.com`, `ns2.vercel-dns.com`), записи редактируются в Vercel Dashboard → Domains → `opaline.run` → **DNS Records** (Spaceship/Namecheap для покупки не использовался, т.к. не поддерживает страну регистранта Беларусь). В Vercel DNS прописаны:
+> - 4 записи `A` для `@` (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, TTL 60);
+> - `CNAME www` → `taras-bel.github.io` (TTL 60);
+> - `TXT` верификации Google Search Console (`google-site-verification=...`, не удалять, чтобы подтверждение не слетело);
+> - `CNAME` верификации Bing Webmaster (`...` → `verify.bing.com`, не удалять).
+>
+> В GitHub Pages привязан custom domain `opaline.run`, включён `https_enforced: true` (SSL от GitHub выпущен), переменные репозитория `SITE_DOMAIN=opaline.run` и `SITE_PUBLIC_URL=https://opaline.run` уже заданы. Google Search Console: ресурс `sc-domain:opaline.run` подтверждён, `sitemap.xml` обработан со статусом «Успешно», 5 ключевых URL отправлены в приоритетную очередь индексации. Bing Webmaster: сайт верифицирован, `sitemap.xml` отправлен.
+
 ## 1. Решение по хостингу: бесплатно и чтобы работало
 
 Сайт уже сделан двойным образом:
