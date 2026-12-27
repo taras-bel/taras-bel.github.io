@@ -1,6 +1,7 @@
-import { createContext, createSignal, useContext, type Accessor, type ParentComponent } from "solid-js";
+import { createContext, createSignal, onCleanup, onMount, useContext, type Accessor, type ParentComponent } from "solid-js";
 import type { Product } from "./types";
 import { api } from "./api";
+import { startAutoTranslator } from "./i18n/autoTranslate";
 
 interface AppCtxValue {
   products: Accessor<Product[]>;
@@ -36,6 +37,11 @@ export const AppProvider: ParentComponent = (props) => {
     }
   };
   void reload();
+
+  onMount(() => {
+    const cleanup = startAutoTranslator();
+    onCleanup(cleanup);
+  });
 
   return (
     <AppCtx.Provider

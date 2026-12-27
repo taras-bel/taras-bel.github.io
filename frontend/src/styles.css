@@ -1889,6 +1889,48 @@ input[type="range"]::-moz-range-thumb {
 }
 
 
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 10px;
+  padding: 4px 8px;
+  color: var(--text-soft);
+  flex-shrink: 0;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.lang-switch:hover { color: #fff; border-color: rgba(94, 242, 214, 0.4); }
+.lang-switch.translating { border-color: rgba(94, 242, 214, 0.55); }
+
+.lang-globe { flex-shrink: 0; opacity: 0.85; }
+
+.lang-select {
+  background: transparent;
+  color: var(--text);
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  min-height: 26px;
+  padding: 0 2px;
+}
+
+.lang-select option { background: #101422; color: var(--text); }
+
+@media (max-width: 420px) {
+  .lang-switch { padding: 3px 5px; gap: 3px; }
+  .lang-globe { display: none; }
+  .lang-select { font-size: 0.76rem; }
+  .nav-actions { gap: 7px; }
+  .brand { gap: 8px; }
+  .brand-gems img { width: 26px; height: 26px; }
+}
+
 /* Mobile layout hardening */
 html { overflow-x: clip; }
 .mentor-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }

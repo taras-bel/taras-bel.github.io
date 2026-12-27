@@ -1,11 +1,21 @@
-import { createSignal, For, Show } from "solid-js";
+import { createMemo, createSignal, For, Show } from "solid-js";
 import { A, useLocation } from "@solidjs/router";
 import { useApp } from "../context";
+import { BASE_LANGS, isTranslating, lang, setLanguage } from "../i18n/autoTranslate";
 
 export function Navbar() {
   const app = useApp();
   const loc = useLocation();
   const [open, setOpen] = createSignal(false);
+
+  const langOptions = createMemo(() => {
+    const list = [...BASE_LANGS];
+    const cur = lang();
+    if (cur && !list.some((o) => o.code === cur)) {
+      list.push({ code: cur, short: cur.toUpperCase(), name: cur.toUpperCase() });
+    }
+    return list;
+  });
 
   const links = [
     { href: "/", label: "Обзор", icon: "" },
@@ -58,6 +68,23 @@ export function Navbar() {
         </nav>
 
         <div class="nav-actions">
+          <label class={`lang-switch ${isTranslating() ? "translating" : ""}`} title="Язык сайта / Site language" data-testid="lang-switch">
+            <svg class="lang-globe" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3c2.5 2.4 3.8 5.4 3.8 9S14.5 18.6 12 21c-2.5-2.4-3.8-5.4-3.8-9S9.5 5.4 12 3z" />
+            </svg>
+            <select
+              class="lang-select"
+              aria-label="Язык сайта / Site language"
+              value={lang()}
+              onChange={(e) => setLanguage(e.currentTarget.value)}
+              data-testid="lang-select"
+            >
+              <For each={langOptions()}>
+                {(o) => <option value={o.code} selected={lang() === o.code}>{o.short}</option>}
+              </For>
+            </select>
+          </label>
           <button type="button" class="btn btn-sm btn-ghost nav-status-btn" onClick={() => app.openNotify("all")}>
             Статус релизов
           </button>
