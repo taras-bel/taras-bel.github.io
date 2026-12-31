@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
   schedule:
-    # Every 6 hours at minute 23 (off-peak) to refresh roadmap % from public plans
-    - cron: "23 */6 * * *"
+    # Hourly at minute 7 to refresh roadmap snapshot from public plans (plus live browser fetch from GitHub main)
+    - cron: "7 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -36,7 +36,7 @@ jobs:
       - name: Refresh roadmap snapshots from public EXECUTION_PLAN.md files
         env:
           ONYXINE_PLAN_URL: https://raw.githubusercontent.com/taras-bel/onyxine/main/EXECUTION_PLAN.md
-          OPALINE_PLAN_URL: https://raw.githubusercontent.com/taras-bel/opaline/test/EXECUTION_PLAN.md
+          OPALINE_PLAN_URL: https://raw.githubusercontent.com/taras-bel/opaline/main/EXECUTION_PLAN.md
           ROSA_PLAN_URL: https://raw.githubusercontent.com/taras-bel/rosa/main/EXECUTION_PLAN.md
         run: |
           python scripts/refresh-snapshot.py

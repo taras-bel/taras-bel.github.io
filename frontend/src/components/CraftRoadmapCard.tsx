@@ -1,6 +1,6 @@
-import { createResource, createSignal, onCleanup, onMount, Show } from "solid-js";
+import { createSignal, onCleanup, onMount, Show } from "solid-js";
 import { A } from "@solidjs/router";
-import { fetchRoadmapShared } from "../api";
+import { ensureRoadmapStore, roadmapList } from "../roadmapStore";
 import type { ProjectRoadmap } from "../types";
 import { describeCraftStage, type CraftKind } from "../canvas/craftStages";
 import { createGemRenderer, type GemRenderer } from "../canvas/gemCut";
@@ -35,8 +35,8 @@ const META: Record<CraftKind, { name: string; icon: string; craft: string; accen
 
 export function CraftRoadmapCard(props: { slug: CraftKind }) {
   const meta = META[props.slug];
-  const [rm] = createResource(() => fetchRoadmapShared());
-  const entry = (): ProjectRoadmap | undefined => rm()?.find((r) => r.slug === props.slug);
+  onMount(() => ensureRoadmapStore());
+  const entry = (): ProjectRoadmap | undefined => roadmapList().find((r) => r.slug === props.slug);
 
   const activeTotal = () => {
     const r = entry();

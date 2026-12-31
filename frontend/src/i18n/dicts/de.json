@@ -700,5 +700,7 @@
   "Rosa на GitHub ↗": "Rosa auf GitHub ↗",
   "Сборка Rosa и запуск CLI": "Rosa bauen und die CLI ausführen",
   "Укажите корректный email, например you@example.com": "Geben Sie eine gültige E-Mail-Adresse ein, z. B. you@example.com",
-  "Вы уже в списке ожидания для этого продукта — повторно записывать не нужно.": "Sie stehen bereits auf der Warteliste für dieses Produkt — eine erneute Anmeldung ist nicht nötig."
+  "Вы уже в списке ожидания для этого продукта — повторно записывать не нужно.": "Sie stehen bereits auf der Warteliste für dieses Produkt — eine erneute Anmeldung ist nicht nötig.",
+  "каждого проекта (на локальном сервере перечитываются с диска каждые 15 секунд, на публичном сайте сверяются с веткой main репозиториев GitHub раз в минуту; вложенные подпункты и строки журнала не учитываются). Статус фазы в сводной таблице файла иногда обновляется вручную позже — поэтому значок фазы вычисляем по фактическим отметкам задач.": "pro Projekt (auf dem lokalen Server alle 15 Sekunden von der Festplatte gelesen, auf der öffentlichen Website jede Minute mit dem main-Branch der GitHub-Repositories abgeglichen; verschachtelte Unterpunkte und Journalzeilen zählen nicht). Der Phasenstatus in der Übersichtstabelle der Datei wird manchmal später manuell aktualisiert — das Phasenabzeichen berechnen wir daher aus den tatsächlichen Aufgabenhäkchen.",
+  "из GitHub main": "aus GitHub main"
 }

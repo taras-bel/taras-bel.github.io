@@ -3,8 +3,8 @@
     "slug": "onyxine",
     "plan_available": true,
     "source": "snapshot",
-    "total_done": 12,
-    "total_open": 63,
+    "total_done": 13,
+    "total_open": 62,
     "total_doing": 7,
     "total_blocked": 0,
     "total_cancelled": 0,
@@ -74,11 +74,11 @@
         "title": "OpenAI-совместимый сервер: состояние, безопасность, шаблоны, инструменты, SSE (P0/P1)",
         "phase_status": "not started",
         "phase_status_note": "not started",
-        "done": 5,
+        "done": 6,
         "doing": 2,
         "blocked": 0,
         "cancelled": 0,
-        "open": 10,
+        "open": 9,
         "total": 17
       },
       {
@@ -111,8 +111,8 @@
     "slug": "rosa",
     "plan_available": true,
     "source": "snapshot",
-    "total_done": 41,
-    "total_open": 52,
+    "total_done": 42,
+    "total_open": 51,
     "total_doing": 0,
     "total_blocked": 0,
     "total_cancelled": 4,
@@ -170,11 +170,11 @@
         "title": "Полноценный инференс, потоковая генерация и интеграция с Opaline",
         "phase_status": "not started",
         "phase_status_note": "not started",
-        "done": 11,
+        "done": 12,
         "doing": 0,
         "blocked": 0,
         "cancelled": 0,
-        "open": 3,
+        "open": 2,
         "total": 14
       },
       {
@@ -231,8 +231,8 @@
     "slug": "opaline",
     "plan_available": true,
     "source": "snapshot",
-    "total_done": 42,
-    "total_open": 82,
+    "total_done": 78,
+    "total_open": 83,
     "total_doing": 1,
     "total_blocked": 0,
     "total_cancelled": 0,
@@ -278,47 +278,47 @@
         "title": "Пермиссии, shell-классификатор, пути, секреты, хуки (P0)",
         "phase_status": "not started",
         "phase_status_note": "not started",
-        "done": 11,
+        "done": 16,
         "doing": 0,
         "blocked": 0,
         "cancelled": 0,
-        "open": 5,
-        "total": 16
+        "open": 3,
+        "total": 19
       },
       {
         "id": "O4",
         "title": "Провайдеры, `text_tools`, Failover, подписки и интеграция TensorHive (P0/P1)",
         "phase_status": "not started",
         "phase_status_note": "not started",
-        "done": 3,
+        "done": 18,
         "doing": 1,
         "blocked": 0,
         "cancelled": 0,
-        "open": 7,
-        "total": 11
+        "open": 5,
+        "total": 24
       },
       {
         "id": "O5",
         "title": "Ментор, Duo, субагенты и ревью-панель (P1)",
         "phase_status": "not started",
         "phase_status_note": "not started",
-        "done": 2,
+        "done": 4,
         "doing": 0,
         "blocked": 0,
         "cancelled": 0,
-        "open": 8,
-        "total": 10
+        "open": 7,
+        "total": 11
       },
       {
         "id": "O6",
         "title": "MCP-клиент и пул процессов (P1, с учётом уже сделанного)",
         "phase_status": "not started",
         "phase_status_note": "not started",
-        "done": 0,
+        "done": 3,
         "doing": 0,
         "blocked": 0,
         "cancelled": 0,
-        "open": 9,
+        "open": 6,
         "total": 9
       },
       {
@@ -338,24 +338,24 @@
         "title": "Флот, жизненный цикл процессов, студии и Game3D (P1/P2)",
         "phase_status": "not started",
         "phase_status_note": "not started",
-        "done": 0,
+        "done": 6,
         "doing": 0,
         "blocked": 0,
         "cancelled": 0,
-        "open": 28,
-        "total": 28
+        "open": 31,
+        "total": 37
       },
       {
         "id": "O9",
         "title": "Документация, roadmap, удаление мёртвого кода и стратегические доработки (P2/P3)",
         "phase_status": "not started",
         "phase_status_note": "not started",
-        "done": 0,
+        "done": 5,
         "doing": 0,
         "blocked": 0,
         "cancelled": 0,
-        "open": 14,
-        "total": 14
+        "open": 20,
+        "total": 25
       }
     ]
   }

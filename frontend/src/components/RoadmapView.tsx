@@ -1,6 +1,6 @@
-import { createResource, createSignal, For, Show } from "solid-js";
+import { onMount, For, Show } from "solid-js";
 import { A } from "@solidjs/router";
-import { api } from "../api";
+import { ensureRoadmapStore, roadmapList } from "../roadmapStore";
 import { effectivePhaseStatus, type ProjectRoadmap } from "../types";
 
 const ICONS: Record<string, string> = {
@@ -17,23 +17,13 @@ function statusLabel(st: string) {
 }
 
 export function RoadmapView(props: { slug?: string; full?: boolean }) {
-  const [roadmap, { refetch }] = createResource(() => api.roadmap());
+  onMount(() => ensureRoadmapStore());
+  const roadmap = roadmapList;
 
   return (
     <div>
-      <Show when={roadmap.loading && !roadmap()}>
-        <p class="muted">Читаем трекеры разработки…</p>
-      </Show>
-      <Show when={roadmap.error}>
-        <div class="error-box">
-          Не удалось получить дорожную карту с сервера.{" "}
-          <button type="button" class="btn btn-sm btn-ghost" onClick={() => void refetch()}>Повторить</button>
-        </div>
-      </Show>
-
-      <Show when={roadmap()}>
-        {(items) => {
-          const filtered = () => props.slug ? items().filter((i) => i.slug === props.slug) : items();
+      {(() => {
+          const filtered = () => props.slug ? roadmap().filter((i) => i.slug === props.slug) : roadmap();
           return (
             <>
               <div class={`rm-summary-grid ${props.slug ? "" : ""}`} style={props.slug ? { "grid-template-columns": "1fr" } : undefined}>
@@ -41,7 +31,7 @@ export function RoadmapView(props: { slug?: string; full?: boolean }) {
                   {(rm: ProjectRoadmap) => {
                     const denom = () => Math.max(1, rm.total_done + rm.total_open + rm.total_doing + rm.total_blocked);
                     const pct = () => Math.round((rm.total_done / denom()) * 100);
-                    const live = rm.source === "live-local-file";
+                    const live = rm.source === "live-local-file" || rm.source === "github-main";
                     return (
                       <div class="rm-card" data-testid={`roadmap-summary-${rm.slug}`}>
                         <div class="rm-card-head">
@@ -50,7 +40,7 @@ export function RoadmapView(props: { slug?: string; full?: boolean }) {
                             <span>{rm.slug === "onyxine" ? "Onyxine" : rm.slug === "rosa" ? "Rosa" : "Opaline"}</span>
                           </div>
                           <span class={`chip ${live ? "chip-accent" : ""}`}>
-                            {live ? "из файла плана" : "снимок плана"}
+                            {rm.source === "github-main" ? "из GitHub main" : live ? "из файла плана" : "снимок плана"}
                           </span>
                         </div>
                         <div class="rm-totals">
@@ -74,7 +64,7 @@ export function RoadmapView(props: { slug?: string; full?: boolean }) {
               </div>
 
               <p class="small muted mt-24 mb-24">
-                Источник чисел: верхнеуровневые чекбоксы задач в <span class="mono">EXECUTION_PLAN.md</span> каждого проекта (перечитываются бэкендом каждые 15 секунд; вложенные подпункты и строки журнала не учитываются). Статус фазы в сводной таблице файла иногда обновляется вручную позже — поэтому значок фазы вычисляем по фактическим отметкам задач.
+                Источник чисел: верхнеуровневые чекбоксы задач в <span class="mono">EXECUTION_PLAN.md</span> каждого проекта (на локальном сервере перечитываются с диска каждые 15 секунд, на публичном сайте сверяются с веткой main репозиториев GitHub раз в минуту; вложенные подпункты и строки журнала не учитываются). Статус фазы в сводной таблице файла иногда обновляется вручную позже — поэтому значок фазы вычисляем по фактическим отметкам задач.
               </p>
 
               <Show when={props.full}>
@@ -117,8 +107,7 @@ export function RoadmapView(props: { slug?: string; full?: boolean }) {
               </Show>
             </>
           );
-        }}
-      </Show>
+      })()}
     </div>
   );
 }

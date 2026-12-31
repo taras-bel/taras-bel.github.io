@@ -700,5 +700,7 @@
   "Rosa на GitHub ↗": "Rosa on GitHub ↗",
   "Сборка Rosa и запуск CLI": "Building Rosa and running the CLI",
   "Укажите корректный email, например you@example.com": "Enter a valid email address, e.g. you@example.com",
-  "Вы уже в списке ожидания для этого продукта — повторно записывать не нужно.": "You are already on the notification list for this product — no need to sign up again."
+  "Вы уже в списке ожидания для этого продукта — повторно записывать не нужно.": "You are already on the notification list for this product — no need to sign up again.",
+  "каждого проекта (на локальном сервере перечитываются с диска каждые 15 секунд, на публичном сайте сверяются с веткой main репозиториев GitHub раз в минуту; вложенные подпункты и строки журнала не учитываются). Статус фазы в сводной таблице файла иногда обновляется вручную позже — поэтому значок фазы вычисляем по фактическим отметкам задач.": "for each project (on the local server re-read from disk every 15 seconds, on the public site checked against the main branch of GitHub repositories every minute; nested sub-items and log lines are not counted). The phase status in the file summary table is sometimes updated manually later — so the phase badge is computed from actual task checkmarks.",
+  "из GitHub main": "from GitHub main"
 }

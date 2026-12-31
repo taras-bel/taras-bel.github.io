@@ -55,7 +55,7 @@ def main():
         with tempfile.TemporaryDirectory() as tmp:
             tar_path = Path(tmp) / "src.tar"
             run(["git", "archive", "HEAD", "-o", str(tar_path)], cwd=args.src)
-            run(["tar", "-xf", "src.tar", "-C", str(Path(tmp).resolve())])
+            run(["tar", "-xf", "src.tar"], cwd=tmp)
             staged = Path(tmp)
             for item in args.dst.iterdir():
                 if item.name not in PRESERVE_IN_DST and item.name != "README.md":
@@ -87,7 +87,7 @@ def main():
     msg = "sync: EXECUTION_PLAN.md from llm" if args.plan_only else f"sync: source and EXECUTION_PLAN.md from llm {sha[:12]}"
     run(["git", "commit", "-m", msg], cwd=args.dst)
     run(["git", "push", "origin", "main"], cwd=args.dst)
-    print("Pushed to https://github.com/taras-bel/rosa (site Pages syncs roadmap % every 6 hours)")
+    print("Pushed to https://github.com/taras-bel/rosa (site reads GitHub main plans live every minute and refreshes baked snapshot hourly)")
 
 
 if __name__ == "__main__":
